@@ -146,47 +146,57 @@ const WorksPage = () => {
                                     {project.image === "/ui/22.png" ? (
                                         <video
                                             src="/ui/vid1.mp4"
+                                            poster="/ui/22.png"
                                             className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                             autoPlay
                                             loop
                                             muted
                                             playsInline
+                                            preload="metadata"
                                         />
                                     ) : project.image === "/ui/23.png" ? (
                                         <video
                                             src="/ui/vid2.mp4"
+                                            poster="/ui/23.png"
                                             className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                             autoPlay
                                             loop
                                             muted
                                             playsInline
+                                            preload="metadata"
                                         />
                                     ) : project.image === "/ui/18.png" ? (
                                         <video
                                             src="/ui/vid3.mp4"
+                                            poster="/ui/18.png"
                                             className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                             autoPlay
                                             loop
                                             muted
                                             playsInline
+                                            preload="metadata"
                                         />
                                     ) : project.image === "/ui/19.png" ? (
                                         <video
                                             src="/ui/vid4.mp4"
+                                            poster="/ui/19.png"
                                             className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                             autoPlay
                                             loop
                                             muted
                                             playsInline
+                                            preload="metadata"
                                         />
                                     ) : project.image === "/ui/20.png" ? (
                                         <video
                                             src="/ui/vid5.mp4"
+                                            poster="/ui/20.png"
                                             className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
                                             autoPlay
                                             loop
                                             muted
                                             playsInline
+                                            preload="metadata"
                                         />
                                     ) : (
                                         <img
