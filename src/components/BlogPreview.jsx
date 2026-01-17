@@ -44,6 +44,7 @@ const BlogPreview = () => {
                     <Link
                         to="/ideas"
                         className="magnetic-btn inline-block btn-gradient-outline py-4 px-10 rounded-full font-semibold"
+                        style={{ fontFamily: 'Alika Misely, cursive' }}
                     >
                         EXPLORE ALL BLOGS
                     </Link>

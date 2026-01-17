@@ -70,12 +70,28 @@ const services = [
 // Projects/Works Data
 const projects = [
     {
+        id: 1,
+        title: "Project Alpha",
+        slug: "project-alpha",
+        subtitle: "Brand Identity",
+        category: "branding",
+        image: "/ui/22.png",
+    },
+    {
+        id: 2,
+        title: "Project Beta",
+        slug: "project-beta",
+        subtitle: "Social Media Campaign",
+        category: "social-media",
+        image: "/ui/23.png",
+    },
+    {
         id: 4,
         title: "Project Delta",
         slug: "project-delta",
         subtitle: "Website Design",
         category: "ux-ui",
-        image: "/projects/project4.webp",
+        image: "/ui/18.png",
     },
     {
         id: 5,
@@ -83,7 +99,7 @@ const projects = [
         slug: "project-epsilon",
         subtitle: "Brand Photography",
         category: "production",
-        image: "/projects/project5.webp",
+        image: "/ui/19.png",
     },
     {
         id: 6,
@@ -91,7 +107,7 @@ const projects = [
         slug: "project-zeta",
         subtitle: "SEO Strategy",
         category: "seo",
-        image: "/projects/project6.webp",
+        image: "/ui/20.png",
     },
 ];
 

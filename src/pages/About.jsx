@@ -112,13 +112,13 @@ const About = () => {
                         {teamPhilosophy.map((item) => (
                             <div
                                 key={item.id}
-                                className="philosophy-card bg-white rounded-2xl p-8 text-center hover:bg-slate-50 transition-all duration-300 shadow-sm"
+                                className="philosophy-card bg-white rounded-2xl p-8 text-center transition-all duration-300 shadow-sm"
                             >
                                 <div className="icon-wrapper mb-6 flex justify-center">
                                     <img src={item.icon} alt={item.title} className="w-24 h-24 cursor-default" />
                                 </div>
-                                <h3 className="text-xl font-bold text-gradient mb-3">{item.title}</h3>
-                                <p className="text-dark-100">{item.description}</p>
+                                <h3 className="text-xl font-bold mb-3 philosophy-title-hoverable">{item.title}</h3>
+                                <p className="text-dark-100 philosophy-title-hoverable">{item.description}</p>
                             </div>
                         ))}
                     </div>

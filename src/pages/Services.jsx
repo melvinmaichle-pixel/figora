@@ -71,40 +71,44 @@ const Services = () => {
 
                     <div className="services-list mt-12">
                         {services.slice(0, 6).map((service, index) => (
-                            <Link
-                                key={service.id}
-                                to={`/services/${service.slug}`}
-                                className="service-card group flex flex-col lg:flex-row items-start gap-6 py-8 border-b border-dark-200/50 hover:bg-dark-200/20 px-4 rounded-lg transition-all duration-300"
-                            >
-                                <span className="service-number text-primary font-bold text-xl">
-                                    {String(index + 1).padStart(2, "0")}.
-                                </span>
-                                <div className="flex-1">
-                                    <h3 className="text-2xl lg:text-3xl font-bold text-ash-black mb-3 group-hover:text-primary transition-colors">
-                                        {service.title}
-                                    </h3>
-                                    <p className="text-dark-100 max-w-2xl">{service.description}</p>
-                                    {service.subServices && (
-                                        <div className="flex flex-wrap gap-2 mt-4">
-                                            {service.subServices.map((sub) => (
-                                                <span
-                                                    key={sub}
-                                                    className="text-sm text-primary bg-primary/10 px-3 py-1 rounded-full"
-                                                >
-                                                    {sub}
-                                                </span>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
-                                <div className="service-image w-full lg:w-48 h-32 rounded-xl overflow-hidden">
-                                    <img
-                                        src={service.image}
-                                        alt={service.title}
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                    />
-                                </div>
-                            </Link>
+                            <>
+                                <Link
+                                    key={service.id}
+                                    to={`/services/${service.slug}`}
+                                    className="service-card group flex flex-col lg:flex-row items-start gap-6 py-8 border-b border-dark-200/50 hover:bg-dark-200/20 px-4 rounded-lg transition-all duration-300"
+                                >
+                                    <span className="service-number text-primary font-bold text-xl">
+                                        {String(index + 1).padStart(2, "0")}.
+                                    </span>
+                                    <div className="flex-1">
+                                        <h3 className="text-2xl lg:text-3xl font-bold text-ash-black mb-3 group-hover:text-primary transition-colors">
+                                            {service.title}
+                                        </h3>
+                                        <p className="text-dark-100 max-w-2xl">{service.description}</p>
+                                        {service.subServices && (
+                                            <div className="flex flex-wrap gap-2 mt-4">
+                                                {service.subServices.map((sub) => (
+                                                    <span
+                                                        key={sub}
+                                                        className="text-sm text-primary bg-primary/10 px-3 py-1 rounded-full"
+                                                    >
+                                                        {sub}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className="service-image w-full lg:w-48 h-32 rounded-xl overflow-hidden">
+                                        <img
+                                            src={service.image}
+                                            alt={service.title}
+                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                        />
+                                    </div>
+                                </Link>
+                                {/* Add extra card under Branding and Social Media Marketing */}
+                                {/* Removed Project Delta cards under Branding and Social Media Marketing */}
+                            </>
                         ))}
                     </div>
                 </div>

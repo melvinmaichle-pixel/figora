@@ -50,8 +50,9 @@ const CallToAction = () => {
                     </p>
 
                     <Link
-                        to="/contact"
+                        to="/contact-us"
                         className="animate-cta magnetic-btn inline-block btn-gradient py-4 px-12 rounded-full font-semibold text-lg"
+                        style={{ fontFamily: 'Alika Misely, cursive' }}
                     >
                         CONNECT WITH US
                     </Link>

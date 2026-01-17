@@ -70,6 +70,7 @@ const Solutions = () => {
                     <Link
                         to="/services"
                         className="magnetic-btn inline-block btn-gradient py-4 px-10 rounded-full font-semibold"
+                        style={{ fontFamily: 'Alika Misely, cursive' }}
                     >
                         EXPLORE ALL SERVICES
                     </Link>

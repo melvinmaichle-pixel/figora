@@ -1,3 +1,14 @@
+/* Philosophy card title hover gradient with !important for cross-browser */
+.philosophy-title-hoverable {
+  transition: background 0.3s, -webkit-text-fill-color 0.3s, color 0.3s;
+}
+.philosophy-title-hoverable:hover {
+  background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  color: transparent !important;
+}
 .navbar, .navbar * {
   font-family: 'Alika Misely', cursive !important;
 }
@@ -144,7 +155,7 @@ html, body {
   }
 
   #hero {
-    @apply h-auto lg:h-auto col-center mt-0 pt-[7vh] relative overflow-hidden;
+    @apply h-auto lg:h-auto col-center mt-0 pt-[20vh] relative overflow-hidden;
 
     .hero-media {
       @apply relative w-full;
@@ -155,18 +166,18 @@ html, body {
       }
 
       .hero-mask {
-        @apply absolute inset-0 flex items-start justify-center;
+        @apply absolute top-0 left-0 w-full h-full flex items-center justify-center;
 
         img {
           @apply w-full h-full;
           object-fit: cover;
-          object-position: center top;
+          object-position: center center;
         }
       }
     }
 
     .hero-bottom-content {
-      @apply text-center z-10 mt-0 pb-0;
+      @apply text-center z-10 mt-8 pb-0;
 
       .hero-tagline {
         @apply mb-4;
@@ -176,6 +187,7 @@ html, body {
     button {
       @apply relative z-10 text-white py-3 px-8 mb-4 rounded-full font-semibold text-lg cursor-pointer transition-all duration-300 ease-in-out;
       background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%);
+      font-family: 'Alika Misely', cursive !important;
     }
 
     button:hover {
@@ -255,7 +267,7 @@ html, body {
   }
 
   #showcase {
-    @apply relative min-h-[60vh] flex items-start justify-center pt-20 mt-0 pb-16;
+    @apply relative min-h-[60vh] flex items-start justify-center pt-4 mt-0 pb-16;
 
     .content {
       @apply relative z-10 bg-white font-semibold text-xl text-dark-100 w-full;
@@ -335,7 +347,7 @@ html, body {
   }
 
   #features {
-    @apply pt-40 relative;
+    @apply pt-8 relative;
 
     h2 {
       @apply text-ash-black font-semibold text-3xl lg:text-7xl text-center max-w-3xl mx-auto;
@@ -711,16 +723,7 @@ html, body {
 
   /* Philosophy Cards */
   .philosophy-card {
-    @apply relative overflow-hidden;
-  }
-
-  .philosophy-card::before {
-    content: "";
-    @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 transition-opacity duration-300;
-  }
-
-  .philosophy-card:hover::before {
-    @apply opacity-100;
+    @apply relative;
   }
 
   /* Team Cards */

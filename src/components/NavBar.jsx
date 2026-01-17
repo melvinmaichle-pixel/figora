@@ -10,33 +10,31 @@ const NavBar = () => {
 
     return (
         <header>
-            <nav className="navbar">
+            <nav className="navbar flex items-center justify-between">
                 <Link to="/" className="logo">
-                    <img src="/logo.svg" alt="Figora" />
+                    <span className="text-gradient font-bold text-2xl" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Figora</span>
                 </Link>
-
-                {/* Desktop Navigation */}
-                <ul className="desktop-nav">
-                    {navLinks.map(({ label, path }) => (
-                        <li key={label}>
-                            <Link
-                                to={path}
-                                className={location.pathname === path ? "active" : ""}
-                            >
-                                {label}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-
-                {/* Contact CTA */}
-                <div className="nav-cta hidden lg:flex items-center gap-4">
-                    <Link
-                        to="/contact-us"
-                        className="magnetic-btn btn-gradient py-2 px-6 rounded-full font-semibold text-sm"
-                    >
-                        CONTACT US
-                    </Link>
+                <div className="flex items-center gap-8 ml-auto">
+                    <ul className="desktop-nav flex items-center gap-8">
+                        {navLinks.map(({ label, path }) => (
+                            <li key={label}>
+                                <Link
+                                    to={path}
+                                    className={location.pathname === path ? "active" : ""}
+                                >
+                                    {label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                    <div className="nav-cta hidden lg:flex items-center gap-4">
+                        <Link
+                            to="/contact-us"
+                            className="magnetic-btn btn-gradient py-2 px-6 rounded-full font-semibold text-sm"
+                        >
+                            CONTACT US
+                        </Link>
+                    </div>
                 </div>
 
                 {/* Mobile Menu Button */}
