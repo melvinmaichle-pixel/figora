@@ -143,68 +143,11 @@ const WorksPage = () => {
                                 className="project-card group block rounded-2xl overflow-hidden bg-white hover:bg-slate-50 transition-all duration-300 shadow-sm"
                             >
                                 <div className="image-wrapper overflow-hidden">
-                                    {project.image === "/ui/22.png" ? (
-                                        <video
-                                            src="/ui/vid1.mp4"
-                                            poster="/ui/22.png"
-                                            className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                            preload="metadata"
-                                        />
-                                    ) : project.image === "/ui/23.png" ? (
-                                        <video
-                                            src="/ui/vid2.mp4"
-                                            poster="/ui/23.png"
-                                            className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                            preload="metadata"
-                                        />
-                                    ) : project.image === "/ui/18.png" ? (
-                                        <video
-                                            src="/ui/vid3.mp4"
-                                            poster="/ui/18.png"
-                                            className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                            preload="metadata"
-                                        />
-                                    ) : project.image === "/ui/19.png" ? (
-                                        <video
-                                            src="/ui/vid4.mp4"
-                                            poster="/ui/19.png"
-                                            className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                            preload="metadata"
-                                        />
-                                    ) : project.image === "/ui/20.png" ? (
-                                        <video
-                                            src="/ui/vid5.mp4"
-                                            poster="/ui/20.png"
-                                            className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                            preload="metadata"
-                                        />
-                                    ) : (
-                                        <img
-                                            src={project.image}
-                                            alt={project.title}
-                                            className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                        />
-                                    )}
+                                    <img
+                                        src={project.image}
+                                        alt={project.title}
+                                        className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
+                                    />
                                 </div>
                                 <div className="p-6">
                                     <h4 className="text-xl font-bold text-ash-black uppercase group-hover:text-primary transition-colors">
