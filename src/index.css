@@ -184,19 +184,50 @@ html, body {
 
     .hero-media {
       @apply relative w-full;
-      height: 60vh;
+      height: 50vh;
+
+      @media (min-width: 640px) {
+        height: 55vh;
+      }
+
+      @media (min-width: 1024px) {
+        height: 60vh;
+      }
 
       video {
         @apply w-full h-full object-cover;
       }
 
       .hero-mask {
-        @apply absolute top-0 left-0 w-full h-full flex items-center justify-center;
+        @apply absolute top-0 left-0 w-full h-full flex items-center justify-center overflow-hidden;
 
         img {
-          @apply w-full h-full;
-          object-fit: cover;
+          @apply w-auto h-auto;
+          min-width: 100%;
+          min-height: 100%;
+          max-width: 120%;
+          object-fit: contain;
           object-position: center center;
+
+          @media (max-width: 480px) {
+            min-width: 150%;
+            max-width: 180%;
+          }
+
+          @media (min-width: 481px) and (max-width: 768px) {
+            min-width: 130%;
+            max-width: 150%;
+          }
+
+          @media (min-width: 769px) and (max-width: 1024px) {
+            min-width: 110%;
+            max-width: 130%;
+          }
+
+          @media (min-width: 1025px) {
+            min-width: 100%;
+            max-width: 120%;
+          }
         }
       }
     }
