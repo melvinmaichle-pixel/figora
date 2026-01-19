@@ -43,26 +43,26 @@ const Contact = () => {
     return (
         <div className="contact-page bg-slate-50">
             {/* Hero Section */}
-            <section ref={heroRef} className="contact-hero py-12 lg:py-20">
-                <div className="container mx-auto px-5">
-                    <h1 className="animate-in text-4xl lg:text-7xl font-bold text-ash-black mb-6">
+            <section ref={heroRef} className="contact-hero py-8 sm:py-12 lg:py-20">
+                <div className="container mx-auto px-4 sm:px-5">
+                    <h1 className="animate-in text-2xl sm:text-3xl md:text-4xl lg:text-7xl font-bold text-ash-black mb-4 sm:mb-6">
                         Take the First Step,
                         <br />
                         Let's <span className="text-gradient">TALK!</span>
                     </h1>
-                    <p className="animate-in text-lg lg:text-xl text-dark-100 max-w-3xl">
+                    <p className="animate-in text-sm sm:text-base lg:text-xl text-dark-100 max-w-3xl">
                         We'd love to hear about your ideas, projects, or challenges.
                     </p>
                 </div>
             </section>
 
             {/* Contact Form Section */}
-            <section className="contact-form-section py-20">
-                <div className="container mx-auto px-5">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <section className="contact-form-section py-12 sm:py-16 lg:py-20">
+                <div className="container mx-auto px-4 sm:px-5">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16">
                         {/* Interactive Form */}
                         <div className="form-wrapper">
-                            <h2 className="text-2xl lg:text-4xl font-bold text-ash-black mb-10">
+                            <h2 className="text-xl sm:text-2xl lg:text-4xl font-bold text-ash-black mb-6 sm:mb-8 lg:mb-10">
                                 COMPLETE THIS..
                             </h2>
 
@@ -145,30 +145,30 @@ const Contact = () => {
                         </div>
 
                         {/* Contact Info */}
-                        <div className="contact-info space-y-10">
+                        <div className="contact-info space-y-6 sm:space-y-8 lg:space-y-10">
                             <div className="info-card">
-                                <h3 className="text-xl font-bold text-ash-black mb-3">SEND A MESSAGE</h3>
+                                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-ash-black mb-2 sm:mb-3">SEND A MESSAGE</h3>
                                 <a
                                     href="mailto:hello@figora.com"
-                                    className="text-primary text-lg hover:underline"
+                                    className="text-primary text-sm sm:text-base lg:text-lg hover:underline"
                                 >
                                     hello@figora.com
                                 </a>
                             </div>
 
                             <div className="info-card">
-                                <h3 className="text-xl font-bold text-ash-black mb-3">CALL US</h3>
+                                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-ash-black mb-2 sm:mb-3">CALL US</h3>
                                 <a
                                     href="tel:+971549910555"
-                                    className="text-primary text-lg hover:underline"
+                                    className="text-primary text-sm sm:text-base lg:text-lg hover:underline"
                                 >
                                     +91 8891182030
                                 </a>
                             </div>
 
                             <div className="info-card">
-                                <h3 className="text-xl font-bold text-ash-black mb-3">VISIT US</h3>
-                                <p className="text-dark-100">
+                                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-ash-black mb-2 sm:mb-3">VISIT US</h3>
+                                <p className="text-dark-100 text-sm sm:text-base">
                                     Figora Digital Agency
                                     <br />
                                     Thrissur, Kerala
@@ -176,8 +176,8 @@ const Contact = () => {
                             </div>
 
                             <div className="info-card">
-                                <h3 className="text-xl font-bold text-ash-black mb-3">LET'S CONNECT!</h3>
-                                <div className="social-links flex gap-4 mt-4">
+                                <h3 className="text-base sm:text-lg lg:text-xl font-bold text-ash-black mb-2 sm:mb-3">LET'S CONNECT!</h3>
+                                <div className="social-links flex gap-3 sm:gap-4 mt-3 sm:mt-4">
                                                                         <a
                                                                             href="https://wa.me/"
                                                                             target="_blank"
@@ -224,23 +224,23 @@ const Contact = () => {
             </section>
 
             {/* FAQ Section */}
-            <section className="faq-section py-20">
-                <div className="container mx-auto px-5">
-                    <h2 className="text-3xl lg:text-5xl font-bold text-ash-black mb-16 text-center">
+            <section className="faq-section py-12 sm:py-16 lg:py-20">
+                <div className="container mx-auto px-4 sm:px-5">
+                    <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-ash-black mb-10 sm:mb-12 lg:mb-16 text-center">
                         FREQUENTLY <span className="text-gradient">Asked Questions!</span>
                     </h2>
 
-                    <div className="faq-list max-w-3xl mx-auto space-y-4">
+                    <div className="faq-list max-w-3xl mx-auto space-y-3 sm:space-y-4">
                         {faqs.map((faq) => (
                             <div
                                 key={faq.id}
-                                className="faq-item border border-dark-200/50 rounded-xl overflow-hidden"
+                                className="faq-item border border-dark-200/50 rounded-lg sm:rounded-xl overflow-hidden"
                             >
                                 <button
                                     onClick={() => toggleFaq(faq.id)}
-                                    className="faq-question w-full flex justify-between items-center p-6 text-left hover:bg-dark-200/30 transition-colors"
+                                    className="faq-question w-full flex justify-between items-center p-4 sm:p-5 lg:p-6 text-left hover:bg-dark-200/30 transition-colors gap-3"
                                 >
-                                    <span className="text-ash-black font-semibold text-lg">
+                                    <span className="text-ash-black font-semibold text-sm sm:text-base lg:text-lg">
                                         {faq.question}
                                     </span>
                                     <span

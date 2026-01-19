@@ -45,15 +45,15 @@ const Works = () => {
     }, []);
 
     return (
-        <section id="works" className="works-section py-20 lg:py-32">
-            <div className="container mx-auto px-5">
-                <div className="section-header mb-16">
-                    <div className="flex items-center justify-between flex-wrap gap-4">
+        <section id="works" className="works-section py-12 sm:py-16 lg:py-32">
+            <div className="container mx-auto px-4 sm:px-5">
+                <div className="section-header mb-8 sm:mb-12 lg:mb-16">
+                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
                         <div>
-                            <h2 className="text-3xl lg:text-5xl font-bold text-ash-black mb-6">
+                            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-ash-black mb-3 sm:mb-6">
                                 Our <span className="text-gradient">Works</span>
                             </h2>
-                            <p className="text-dark-100 max-w-2xl text-lg">
+                            <p className="text-dark-100 max-w-2xl text-sm sm:text-base lg:text-lg">
                                 Built for the Scroll. Engineered for Results. From startup makeovers to
                                 enterprise growth, our portfolio is a mix of creativity, strategy and pure
                                 ROI.
@@ -76,7 +76,7 @@ const Works = () => {
                 {/* Instagram Embed Grid */}
                 <div
                     ref={gridRef}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch"
+                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch"
                 >
                     <div className="instagram-card h-full">
                         <blockquote
@@ -87,13 +87,13 @@ const Works = () => {
                             style={{
                                 background: "#FFF",
                                 border: 0,
-                                borderRadius: "16px",
+                                borderRadius: "12px",
                                 boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
                                 margin: 0,
                                 padding: 0,
                                 width: "100%",
                                 height: "100%",
-                                minHeight: "500px",
+                                minHeight: "350px",
                             }}
                         />
                     </div>
@@ -107,13 +107,13 @@ const Works = () => {
                             style={{
                                 background: "#FFF",
                                 border: 0,
-                                borderRadius: "16px",
+                                borderRadius: "12px",
                                 boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
                                 margin: 0,
                                 padding: 0,
                                 width: "100%",
                                 height: "100%",
-                                minHeight: "500px",
+                                minHeight: "350px",
                             }}
                         />
                     </div>
@@ -127,23 +127,23 @@ const Works = () => {
                             style={{
                                 background: "#FFF",
                                 border: 0,
-                                borderRadius: "16px",
+                                borderRadius: "12px",
                                 boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
                                 margin: 0,
                                 padding: 0,
                                 width: "100%",
                                 height: "100%",
-                                minHeight: "500px",
+                                minHeight: "350px",
                             }}
                         />
                     </div>
                 </div>
 
                 {/* Explore CTA */}
-                <div className="text-center mt-12">
+                <div className="text-center mt-8 sm:mt-12">
                     <Link
                         to="/works"
-                        className="magnetic-btn inline-block btn-gradient-outline py-4 px-10 rounded-full font-semibold"
+                        className="magnetic-btn inline-block btn-gradient-outline py-3 px-6 sm:py-4 sm:px-10 rounded-full font-semibold text-sm sm:text-base"
                         style={{ fontFamily: 'Alika Misely, cursive' }}
                     >
                         EXPLORE ALL WORKS

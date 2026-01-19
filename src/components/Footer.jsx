@@ -3,16 +3,16 @@ import { footerLinks, quickLinks, services } from "../constants/index.js";
 
 const Footer = () => {
     return (
-        <footer className="bg-slate-50 pt-10 pb-8">
-            <div className="w-full mx-auto px-8 lg:px-16">
+        <footer className="bg-slate-50 pt-8 sm:pt-10 pb-6 sm:pb-8">
+            <div className="w-full mx-auto px-4 sm:px-6 lg:px-16">
                 {/* Footer Top */}
-                <div className="footer-top grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div className="footer-top grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
                     {/* Brand Column */}
-                    <div className="brand-col">
+                    <div className="brand-col col-span-2 sm:col-span-2 lg:col-span-1">
                         <Link to="/">
-                            <img src="/fig.svg" alt="Figora logo" className="h-10 mb-6" />
+                            <img src="/fig.svg" alt="Figora logo" className="h-8 sm:h-10 mb-4 sm:mb-6" />
                         </Link>
-                        <p className="text-dark-100 mb-6">
+                        <p className="text-dark-100 mb-4 sm:mb-6 text-sm sm:text-base">
                             Design with Intent,
                             <br />
                             Marketing for Impact
@@ -53,13 +53,13 @@ const Footer = () => {
 
                     {/* Quick Links */}
                     <div className="links-col">
-                        <h4 className="text-ash-black font-bold text-lg mb-1">QUICK LINKS</h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-ash-black font-bold text-sm sm:text-base lg:text-lg mb-2 sm:mb-3">QUICK LINKS</h4>
+                        <ul className="space-y-2 sm:space-y-3">
                             {quickLinks.map(({ label, link }) => (
                                 <li key={label}>
                                     <Link
                                         to={link}
-                                        className="text-dark-100 transition-all duration-300 hover:text-primary hover:scale-105 hover:underline"
+                                        className="text-dark-100 text-sm sm:text-base transition-all duration-300 hover:text-primary hover:underline"
                                     >
                                         {label}
                                     </Link>
@@ -70,13 +70,13 @@ const Footer = () => {
 
                     {/* Services */}
                     <div className="services-col">
-                        <h4 className="text-ash-black font-bold text-lg mb-1">OUR SERVICES</h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-ash-black font-bold text-sm sm:text-base lg:text-lg mb-2 sm:mb-3">OUR SERVICES</h4>
+                        <ul className="space-y-2 sm:space-y-3">
                             {services.slice(0, 5).map((service) => (
                                 <li key={service.id}>
                                     <Link
                                         to={`/services/${service.slug}`}
-                                        className="text-dark-100 transition-all duration-300 hover:text-primary hover:scale-105 hover:underline"
+                                        className="text-dark-100 text-sm sm:text-base transition-all duration-300 hover:text-primary hover:underline"
                                     >
                                         {service.title}
                                     </Link>
@@ -87,12 +87,12 @@ const Footer = () => {
 
                     {/* Contact */}
                     <div className="contact-col">
-                        <h4 className="text-ash-black font-bold text-lg mb-1">CONTACT</h4>
-                        <ul className="space-y-3">
+                        <h4 className="text-ash-black font-bold text-sm sm:text-base lg:text-lg mb-2 sm:mb-3">CONTACT</h4>
+                        <ul className="space-y-2 sm:space-y-3">
                             <li>
                                 <a
                                     href="tel:+971549910555"
-                                    className="text-dark-100 transition-all duration-300 hover:text-primary hover:scale-105 hover:underline"
+                                    className="text-dark-100 text-sm sm:text-base transition-all duration-300 hover:text-primary hover:underline"
                                 >
                                     +91 8891182030
                                 </a>
@@ -100,12 +100,12 @@ const Footer = () => {
                             <li>
                                 <a
                                     href="mailto:hello@figora.com"
-                                    className="text-dark-100 transition-all duration-300 hover:text-primary hover:scale-105 hover:underline"
+                                    className="text-dark-100 text-sm sm:text-base transition-all duration-300 hover:text-primary hover:underline"
                                 >
                                     hello@figora.com
                                 </a>
                             </li>
-                            <li className="text-dark-100">
+                            <li className="text-dark-100 text-sm sm:text-base">
                                 Figora Digital Agency,
                                 <br />
                                 Thrissur, Kerala
@@ -114,20 +114,20 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <hr className="border-slate-200 mb-8" />
+                <hr className="border-slate-200 mb-6 sm:mb-8" />
 
                 {/* Footer Bottom */}
-                <div className="footer-bottom flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-dark-100 text-sm">
+                <div className="footer-bottom flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
+                    <p className="text-dark-100 text-xs sm:text-sm text-center sm:text-left">
                         ©{new Date().getFullYear()} FIGORA - All rights reserved
                     </p>
 
-                    <ul className="flex gap-6">
+                    <ul className="flex flex-wrap justify-center gap-3 sm:gap-6">
                         {footerLinks.map(({ label, link }) => (
                             <li key={label}>
                                 <Link
                                     to={link}
-                                    className="text-dark-100 text-sm transition-all duration-300 hover:text-primary hover:scale-105 hover:underline"
+                                    className="text-dark-100 text-xs sm:text-sm transition-all duration-300 hover:text-primary hover:underline"
                                 >
                                     {label}
                                 </Link>

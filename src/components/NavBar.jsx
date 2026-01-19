@@ -12,7 +12,7 @@ const NavBar = () => {
         <header>
             <nav className="navbar flex items-center justify-between">
                 <Link to="/" className="logo">
-                    <span className="text-gradient font-bold text-2xl" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Figora</span>
+                    <span className="text-gradient font-bold text-xl sm:text-2xl" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', fontFamily: "'Alika Misely', cursive" }}>Figora</span>
                 </Link>
                 <div className="flex items-center gap-8 ml-auto">
                     <ul className="desktop-nav hidden lg:flex items-center gap-8">
@@ -21,20 +21,13 @@ const NavBar = () => {
                                 <Link
                                     to={path}
                                     className={location.pathname === path ? "active" : ""}
+                                    style={{ fontFamily: "'Alika Misely', cursive" }}
                                 >
                                     {label}
                                 </Link>
                             </li>
                         ))}
                     </ul>
-                    <div className="nav-cta hidden lg:flex items-center gap-4">
-                        <Link
-                            to="/contact-us"
-                            className="magnetic-btn btn-gradient py-2 px-6 rounded-full font-semibold text-sm"
-                        >
-                            CONTACT US
-                        </Link>
-                    </div>
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -69,31 +62,23 @@ const NavBar = () => {
                         : "opacity-0 pointer-events-none"
                 }`}
             >
-                <ul className="flex flex-col items-center justify-center h-full gap-8">
+                <ul className="flex flex-col items-center justify-center h-full gap-4 sm:gap-5 md:gap-6 py-6">
                     {navLinks.map(({ label, path }) => (
                         <li key={label}>
                             <Link
                                 to={path}
                                 onClick={() => setIsMenuOpen(false)}
-                                className={`text-2xl font-semibold transition-colors ${
+                                className={`text-base sm:text-lg md:text-xl lg:text-2xl font-semibold transition-colors ${
                                     location.pathname === path
                                         ? "text-primary"
                                         : "text-ash-black hover:text-primary"
                                 }`}
+                                style={{ fontFamily: "'Alika Misely', cursive" }}
                             >
                                 {label}
                             </Link>
                         </li>
                     ))}
-                    <li className="mt-8">
-                        <Link
-                            to="/contact-us"
-                            onClick={() => setIsMenuOpen(false)}
-                            className="btn-gradient py-3 px-8 rounded-full font-semibold"
-                        >
-                            CONTACT US
-                        </Link>
-                    </li>
                 </ul>
             </div>
         </header>

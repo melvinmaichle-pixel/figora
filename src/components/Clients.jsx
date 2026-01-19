@@ -19,15 +19,15 @@ const Clients = () => {
     }, []);
 
     return (
-        <section id="clients" className="clients-section py-20">
-            <div className="container mx-auto px-5 mb-10">
-                <h2 className="text-3xl lg:text-5xl font-bold text-ash-black text-center">
+        <section id="clients" className="clients-section py-12 sm:py-16 lg:py-20">
+            <div className="container mx-auto px-4 sm:px-5 mb-6 sm:mb-10">
+                <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-ash-black text-center">
                     Our <span className="text-gradient">CLIENTS</span>
                 </h2>
             </div>
 
-            <div ref={marqueeRef} className="clients-marquee overflow-hidden py-10">
-                <div className="clients-track flex gap-6 items-center">
+            <div ref={marqueeRef} className="clients-marquee overflow-hidden py-6 sm:py-10">
+                <div className="clients-track flex gap-4 sm:gap-6 items-center">
                     {[...clients, ...clients].map((client, index) => (
                         <a
                             key={index}
@@ -39,7 +39,7 @@ const Clients = () => {
                             <img
                                 src={`/${(index % 6) + 1}.png`}
                                 alt={client.name}
-                                className="h-20 lg:h-28 w-auto object-contain"
+                                className="h-14 sm:h-16 md:h-20 lg:h-28 w-auto object-contain"
                             />
                         </a>
                     ))}
