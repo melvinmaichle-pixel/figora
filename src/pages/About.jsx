@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CallToAction from "../components/CallToAction.jsx";
@@ -10,38 +10,45 @@ const About = () => {
     const heroRef = useRef(null);
     const journeyRef = useRef(null);
 
-    useEffect(() => {
-        // Hero animation
-        gsap.fromTo(
-            heroRef.current.querySelectorAll(".animate-in"),
-            { y: 50, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1,
-                ease: "power3.out",
-            }
-        );
-
-        // Journey sections animation
-        const journeySections = journeyRef.current.querySelectorAll(".journey-step");
-        journeySections.forEach((section) => {
+    useLayoutEffect(() => {
+        // Small delay to ensure DOM is ready
+        const ctx = gsap.context(() => {
+            // Hero animation
             gsap.fromTo(
-                section,
-                { x: -100, opacity: 0 },
+                heroRef.current.querySelectorAll(".animate-in"),
+                { y: 50, opacity: 0 },
                 {
-                    x: 0,
+                    y: 0,
                     opacity: 1,
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 80%",
-                        end: "bottom 60%",
-                        toggleActions: "play none none reverse",
-                    },
+                    stagger: 0.2,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.1,
                 }
             );
+
+            // Journey sections animation
+            const journeySections = journeyRef.current.querySelectorAll(".journey-step");
+            journeySections.forEach((section) => {
+                gsap.fromTo(
+                    section,
+                    { x: -50, opacity: 0 },
+                    {
+                        x: 0,
+                        opacity: 1,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: section,
+                            start: "top 85%",
+                            end: "bottom 60%",
+                            toggleActions: "play none none reverse",
+                        },
+                    }
+                );
+            });
         });
+
+        return () => ctx.revert();
     }, []);
 
     return (

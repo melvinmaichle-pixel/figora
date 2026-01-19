@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import Lenis from "lenis";
 import gsap from 'gsap';
 import { ScrollTrigger } from "gsap/all";
@@ -22,8 +22,18 @@ gsap.registerPlugin(ScrollTrigger);
 const App = () => {
     const location = useLocation();
 
-    // Smooth scroll with Lenis
+    // Smooth scroll with Lenis (only on desktop)
     useEffect(() => {
+        // Disable Lenis on mobile for better performance and native scroll behavior
+        const isMobile = window.innerWidth < 1024;
+        
+        if (isMobile) {
+            // On mobile, just ensure ScrollTrigger works with native scroll
+            ScrollTrigger.normalizeScroll(false);
+            ScrollTrigger.config({ ignoreMobileResize: true });
+            return;
+        }
+
         const lenis = new Lenis({
             duration: 1.2,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -45,9 +55,20 @@ const App = () => {
         };
     }, []);
 
-    // Scroll to top on route change
-    useEffect(() => {
+    // Scroll to top and refresh ScrollTrigger on route change
+    useLayoutEffect(() => {
+        // Kill all existing ScrollTriggers to prevent conflicts
+        ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        
+        // Scroll to top
         window.scrollTo(0, 0);
+        
+        // Refresh ScrollTrigger after a small delay to allow DOM to update
+        const timer = setTimeout(() => {
+            ScrollTrigger.refresh(true);
+        }, 100);
+
+        return () => clearTimeout(timer);
     }, [location.pathname]);
 
     return (

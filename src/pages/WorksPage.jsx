@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Testimonials from "../components/Testimonials.jsx";
@@ -10,19 +10,41 @@ const WorksPage = () => {
     const heroRef = useRef(null);
     const gridRef = useRef(null);
 
-    useEffect(() => {
-        // Hero animation
-        gsap.fromTo(
-            heroRef.current.querySelectorAll(".animate-in"),
-            { y: 50, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1,
-                ease: "power3.out",
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            // Hero animation
+            gsap.fromTo(
+                heroRef.current.querySelectorAll(".animate-in"),
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.2,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.1,
+                }
+            );
+
+            // Animate cards
+            if (gridRef.current) {
+                const cards = gridRef.current.querySelectorAll(".instagram-card");
+                gsap.fromTo(
+                    cards,
+                    { y: 30, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        stagger: 0.1,
+                        duration: 0.5,
+                        ease: "power3.out",
+                        delay: 0.3,
+                    }
+                );
             }
-        );
+        });
+
+        return () => ctx.revert();
     }, []);
 
     useEffect(() => {
@@ -43,25 +65,6 @@ const WorksPage = () => {
                 document.body.removeChild(script);
             }
         };
-    }, []);
-
-    // Animate cards when component mounts
-    useEffect(() => {
-        if (gridRef.current) {
-            const cards = gridRef.current.querySelectorAll(".instagram-card");
-            gsap.fromTo(
-                cards,
-                { y: 50, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    stagger: 0.1,
-                    duration: 0.6,
-                    ease: "power3.out",
-                    delay: 0.5,
-                }
-            );
-        }
     }, []);
 
     return (

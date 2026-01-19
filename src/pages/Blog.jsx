@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { blogPosts, blogCategories } from "../constants/index.js";
@@ -14,30 +14,34 @@ const Blog = () => {
             ? blogPosts
             : blogPosts.filter((p) => p.category === activeCategory);
 
-    useEffect(() => {
-        gsap.fromTo(
-            heroRef.current.querySelectorAll(".animate-in"),
-            { y: 50, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1,
-                ease: "power3.out",
-            }
-        );
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                heroRef.current.querySelectorAll(".animate-in"),
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.2,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.1,
+                }
+            );
+        });
+        return () => ctx.revert();
     }, []);
 
     useEffect(() => {
         const cards = gridRef.current.querySelectorAll(".blog-card");
         gsap.fromTo(
             cards,
-            { y: 50, opacity: 0 },
+            { y: 30, opacity: 0 },
             {
                 y: 0,
                 opacity: 1,
-                stagger: 0.1,
-                duration: 0.6,
+                stagger: 0.08,
+                duration: 0.5,
                 ease: "power3.out",
             }
         );

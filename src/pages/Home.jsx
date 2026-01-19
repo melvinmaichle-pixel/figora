@@ -13,8 +13,9 @@ const Home = () => {
     return (
         <>
             <Hero />
-            <Showcase />
+            
             <Performance />
+            <Showcase />
             <Solutions />
             <Features />
             <Clients />

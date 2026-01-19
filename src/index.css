@@ -235,55 +235,17 @@ html, body {
   }
 
   #hero {
-    @apply h-auto lg:h-auto col-center mt-0 relative overflow-hidden;
-    padding-top: 12vh;
-    
-    @media (min-width: 375px) {
-      padding-top: 13vh;
-    }
-    
-    @media (min-width: 640px) {
-      padding-top: 15vh;
-    }
-    
-    @media (min-width: 1024px) {
-      padding-top: 18vh;
-    }
+    @apply h-screen w-full col-center mt-0 relative overflow-hidden p-0;
 
     .hero-media {
-      @apply relative w-full;
-      height: 30vh;
-      
-      @media (min-width: 375px) {
-        height: 35vh;
-      }
-      
-      @media (min-width: 480px) {
-        height: 40vh;
-      }
-      
-      @media (min-width: 640px) {
-        height: 45vh;
-      }
-      
-      @media (min-width: 768px) {
-        height: 50vh;
-      }
-      
-      @media (min-width: 1024px) {
-        height: 55vh;
-      }
-      
-      @media (min-width: 1280px) {
-        height: 60vh;
-      }
+      @apply absolute top-0 left-0 w-full h-full;
 
       video {
         @apply w-full h-full object-cover;
       }
 
       .hero-mask {
-        @apply absolute top-0 left-0 w-full h-full flex items-center justify-center;
+        @apply absolute top-0 left-0 w-full h-full;
 
         img {
           @apply w-full h-full;
@@ -442,8 +404,12 @@ html, body {
     }
   }
 
+  .showcase-pin-wrapper {
+    @apply relative z-10 bg-white;
+  }
+
   #showcase {
-    @apply relative min-h-[40vh] sm:min-h-[50vh] lg:min-h-[60vh] flex items-start justify-center pt-4 mt-0 pb-10 sm:pb-16;
+    @apply relative min-h-[60vh] sm:min-h-[70vh] lg:min-h-screen flex items-center justify-center pt-4 mt-0 pb-10 sm:pb-16 bg-white;
 
     .content {
       @apply relative z-10 bg-white font-semibold text-base sm:text-lg lg:text-xl text-dark-100 w-full;
@@ -471,53 +437,57 @@ html, body {
   }
 
   #performance {
-    @apply w-full overflow-hidden pt-8 sm:pt-12 lg:pt-16 flex flex-col items-center relative px-4 sm:px-0;
+    @apply w-full overflow-hidden flex flex-col items-center relative z-20;
+
+    .stories-container {
+      @apply w-full bg-ash-black px-4 sm:px-6 lg:px-8 rounded-t-3xl sm:rounded-t-[3rem] lg:rounded-t-[4rem] h-screen flex flex-col items-center pt-6 sm:pt-8 lg:pt-10;
+    }
 
     h2 {
-      @apply font-semibold text-xl sm:text-2xl md:text-3xl lg:text-6xl text-ash-black max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl text-center px-2;
+      @apply font-semibold text-xl sm:text-2xl md:text-3xl lg:text-6xl text-white max-w-xs sm:max-w-md md:max-w-xl lg:max-w-2xl text-center mx-auto px-2 mb-6 sm:mb-8 lg:mb-10;
     }
 
     .wrapper {
-      @apply w-full max-w-7xl 2xl:max-w-[100rem] h-[35vh] sm:h-[40vh] md:h-[50vh] lg:h-screen relative mx-auto;
+      @apply w-full max-w-6xl h-[50vh] sm:h-[55vh] md:h-[55vh] lg:h-[60vh] relative mx-auto;
 
       img {
-        @apply max-w-20 sm:max-w-28 md:max-w-40 lg:max-w-[27rem] 2xl:max-w-[35rem] object-cover object-center;
+        @apply max-w-16 sm:max-w-24 md:max-w-32 lg:max-w-[20rem] 2xl:max-w-[24rem] object-cover object-center rounded-xl sm:rounded-2xl lg:rounded-3xl;
       }
 
       .p1 {
-        @apply absolute bottom-1/2 left-[23%] z-[1] max-sm:left-[33%];
+        @apply absolute top-[5%] left-[10%] z-[1] max-sm:left-[2%];
       }
 
       .p2 {
-        @apply absolute bottom-[40%] right-[17%] z-[3] max-sm:right-[37%];
+        @apply absolute top-[8%] right-[10%] z-[3] max-sm:right-[2%];
       }
 
       .p3 {
-        @apply absolute bottom-1/4 right-[15%] z-[2] max-sm:right-[35%];
+        @apply absolute top-[35%] right-[15%] z-[2] max-sm:right-[5%];
       }
 
       .p4 {
-        @apply absolute bottom-[15%] right-[10%] z-[1] max-sm:right-[30%];
+        @apply absolute top-[65%] right-[20%] z-[1] max-sm:right-[10%];
       }
 
       .p5 {
-        @apply absolute bottom-[20%] left-1/2 -translate-x-1/2 scale-150;
+        @apply absolute top-[25%] left-1/2 -translate-x-1/2 scale-125 z-[4];
       }
 
       .p6 {
-        @apply absolute bottom-1/4 left-1/4 z-[2] max-sm:left-[35%];
+        @apply absolute top-[38%] left-[12%] z-[2] max-sm:left-[3%];
       }
 
       .p7 {
-        @apply absolute bottom-[5%] left-[15%] z-[3] max-sm:left-[35%];
+        @apply absolute top-[68%] left-[18%] z-[3] max-sm:left-[8%];
       }
     }
 
     .content {
-      @apply mx-auto max-w-xl mt-24;
+      @apply mx-auto max-w-xl mt-auto pb-8 sm:pb-10 lg:pb-12;
 
       p {
-        @apply lg:h3-semibold base-semibold text-center translate-y-10 opacity-0 px-5;
+        @apply lg:text-lg text-sm sm:text-base text-center text-white/80 px-5;
       }
     }
   }

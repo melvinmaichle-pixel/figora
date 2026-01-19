@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { services, faqs } from "../constants/index.js";
 
@@ -12,18 +12,22 @@ const Contact = () => {
     });
     const [openFaq, setOpenFaq] = useState(null);
 
-    useEffect(() => {
-        gsap.fromTo(
-            heroRef.current.querySelectorAll(".animate-in"),
-            { y: 50, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1,
-                ease: "power3.out",
-            }
-        );
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.fromTo(
+                heroRef.current.querySelectorAll(".animate-in"),
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.2,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.1,
+                }
+            );
+        });
+        return () => ctx.revert();
     }, []);
 
     const handleChange = (e) => {

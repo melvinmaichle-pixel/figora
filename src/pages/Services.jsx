@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,39 +11,44 @@ const Services = () => {
     const heroRef = useRef(null);
     const servicesRef = useRef(null);
 
-    useEffect(() => {
-        // Hero animation
-        gsap.fromTo(
-            heroRef.current.querySelectorAll(".animate-in"),
-            { y: 50, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                stagger: 0.2,
-                duration: 1,
-                ease: "power3.out",
-            }
-        );
-
-        // Services cards animation
-        const serviceCards = servicesRef.current.querySelectorAll(".service-card");
-        serviceCards.forEach((card, index) => {
+    useLayoutEffect(() => {
+        const ctx = gsap.context(() => {
+            // Hero animation
             gsap.fromTo(
-                card,
-                { y: 80, opacity: 0 },
+                heroRef.current.querySelectorAll(".animate-in"),
+                { y: 50, opacity: 0 },
                 {
                     y: 0,
                     opacity: 1,
-                    duration: 0.8,
-                    delay: index * 0.1,
-                    scrollTrigger: {
-                        trigger: card,
-                        start: "top 85%",
-                        toggleActions: "play none none reverse",
-                    },
+                    stagger: 0.2,
+                    duration: 1,
+                    ease: "power3.out",
+                    delay: 0.1,
                 }
             );
+
+            // Services cards animation
+            const serviceCards = servicesRef.current.querySelectorAll(".service-card");
+            serviceCards.forEach((card, index) => {
+                gsap.fromTo(
+                    card,
+                    { y: 40, opacity: 0 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.6,
+                        delay: index * 0.05,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: "top 90%",
+                            toggleActions: "play none none reverse",
+                        },
+                    }
+                );
+            });
         });
+
+        return () => ctx.revert();
     }, []);
 
     return (

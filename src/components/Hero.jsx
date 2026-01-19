@@ -12,17 +12,11 @@ const Hero = () => {
             <div className="hero-media">
                 <video ref={videoRef} src="/videos/hero.mp4" autoPlay muted playsInline loop />
                 <div className="hero-mask">
-                    <img src="/figo.svg" alt="Figora" />
+                    <img src="/fignewlogo.png" alt="Figora" />
                 </div>
             </div>
 
-            <div className="hero-bottom-content">
-                <h2 className="hero-tagline font-bold text-ash-black text-base xs:text-lg sm:text-xl md:text-2xl lg:text-3xl leading-tight">
-                    Marketing is <span className="text-gradient">Clarity</span> <span className="text-gradient">Conversion</span> <span className="text-gradient">Capital</span>
-                </h2>
-                <button>Begin Your Journey</button>
-                <p>Your Digital Growth Partner</p>
-            </div>
+            {/* Removed marketing text, now in Performance.jsx */}
         </section>
     )
 }

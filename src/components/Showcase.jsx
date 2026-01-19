@@ -7,10 +7,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Showcase = () => {
     const sectionRef = useRef(null);
+    const pinWrapperRef = useRef(null);
 
     useGSAP(() => {
         const content = sectionRef.current.querySelectorAll('.animate-showcase');
         
+        // Content fade-in animation
         gsap.fromTo(content, 
             { opacity: 0, y: 40 },
             {
@@ -26,9 +28,20 @@ const Showcase = () => {
                 }
             }
         );
+
+        // Pin the showcase section when it reaches the top
+        ScrollTrigger.create({
+            trigger: pinWrapperRef.current,
+            start: 'top top',
+            end: '+=100%',
+            pin: true,
+            pinSpacing: false,
+            anticipatePin: 1,
+        });
     }, [])
 
     return (
+        <div ref={pinWrapperRef} className="showcase-pin-wrapper">
         <section id="showcase" ref={sectionRef}>
             <div className="content" style={{ fontFamily: "'Alika Misely', cursive" }}>
                 <div className="wrapper">
@@ -55,6 +68,7 @@ const Showcase = () => {
                 </div>
             </div>
         </section>
+        </div>
     )
 }
 export default Showcase
