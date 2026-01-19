@@ -98,7 +98,7 @@ const Services = () => {
                                             </div>
                                         )}
                                     </div>
-                                    <div className="service-image w-full lg:w-48 h-32 rounded-xl overflow-hidden">
+                                    <div className="service-image hidden lg:block lg:w-48 h-32 rounded-xl overflow-hidden">
                                         <img
                                             src={service.image}
                                             alt={service.title}

@@ -17,7 +17,7 @@ const Hero = () => {
             </div>
 
             <div className="hero-bottom-content">
-                <h2 className="hero-tagline font-bold text-ash-black" style={{ fontSize: '2rem' }}>
+                <h2 className="hero-tagline font-bold text-ash-black text-xl sm:text-2xl lg:text-3xl">
                     Marketing is <span className="text-gradient">Clarity</span> <span className="text-gradient">Conversion</span> <span className="text-gradient">Capital</span>
                 </h2>
                 <button>Begin Your Journey</button>

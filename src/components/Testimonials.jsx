@@ -32,7 +32,7 @@ const Testimonials = () => {
     return (
         <section id="testimonials" className="testimonials-section py-20 lg:py-32">
             <div className="container mx-auto px-5">
-                <div className="flex justify-between items-center mb-16">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 mb-16">
                     <div>
                         <h2 className="text-3xl lg:text-5xl font-bold text-ash-black">
                             What Our <span className="text-gradient">Partners</span>

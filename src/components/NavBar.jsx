@@ -15,7 +15,7 @@ const NavBar = () => {
                     <span className="text-gradient font-bold text-2xl" style={{ WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Figora</span>
                 </Link>
                 <div className="flex items-center gap-8 ml-auto">
-                    <ul className="desktop-nav flex items-center gap-8">
+                    <ul className="desktop-nav hidden lg:flex items-center gap-8">
                         {navLinks.map(({ label, path }) => (
                             <li key={label}>
                                 <Link

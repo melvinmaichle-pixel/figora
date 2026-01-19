@@ -75,7 +75,7 @@ const Contact = () => {
                                         value={formData.name}
                                         onChange={handleChange}
                                         placeholder="Your Name"
-                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-xl"
+                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-base sm:text-lg lg:text-xl"
                                         required
                                     />
                                 </div>
@@ -90,7 +90,7 @@ const Contact = () => {
                                         value={formData.email}
                                         onChange={handleChange}
                                         placeholder="your@email.com"
-                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-xl"
+                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-base sm:text-lg lg:text-xl"
                                         required
                                     />
                                 </div>
@@ -103,7 +103,7 @@ const Contact = () => {
                                         name="service"
                                         value={formData.service}
                                         onChange={handleChange}
-                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-xl cursor-pointer"
+                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-base sm:text-lg lg:text-xl cursor-pointer"
                                         required
                                     >
                                         <option value="" className="bg-white">
@@ -131,7 +131,7 @@ const Contact = () => {
                                         onChange={handleChange}
                                         placeholder="Tell us about your project..."
                                         rows="4"
-                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-xl resize-none"
+                                        className="w-full bg-transparent border-b-2 border-slate-300 text-ash-black py-3 px-0 focus:outline-none focus:border-primary transition-colors text-base sm:text-lg lg:text-xl resize-none"
                                     />
                                 </div>
 

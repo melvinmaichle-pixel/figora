@@ -327,7 +327,7 @@ html, body {
     }
 
     .wrapper {
-      @apply w-7xl 2xl:w-[100rem] h-[50vh] lg:h-screen relative;
+      @apply w-full max-w-7xl 2xl:max-w-[100rem] h-[50vh] lg:h-screen relative mx-auto;
 
       img {
         @apply max-w-40 lg:max-w-[27rem] 2xl:max-w-[35rem] object-cover object-center;
@@ -383,10 +383,10 @@ html, body {
     }
 
     .box {
-      @apply max-w-xs absolute;
+      @apply max-w-[200px] sm:max-w-xs absolute;
 
       p {
-        @apply lg:h3-semibold base-semibold;
+        @apply text-xs sm:text-sm lg:text-base font-semibold text-dark-100;
       }
     }
   }

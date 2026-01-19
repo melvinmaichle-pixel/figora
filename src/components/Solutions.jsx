@@ -55,7 +55,7 @@ const Solutions = () => {
                                     </div>
                                 )}
                             </div>
-                            <div className="solution-image w-full lg:w-32 h-20 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300 self-center">
+                            <div className="solution-image hidden lg:block lg:w-32 h-20 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300 self-center">
                                 <img
                                     src={service.image}
                                     alt={service.title}
