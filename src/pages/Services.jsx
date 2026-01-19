@@ -152,17 +152,27 @@ const Services = () => {
                     </h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div className="project-card group rounded-2xl overflow-hidden">
-                            <img
-                                src="/projects/project1.webp"
-                                alt="Featured Project"
+                        <a
+                            href="https://drive.google.com/drive/folders/1xG8N0hmO_fJsqZZw39L0h4vacslQJccy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-card group rounded-2xl overflow-hidden"
+                        >
+                            <video
                                 className="w-full h-80 object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                            >
+                                <source src="/videos/feature-1.mp4" type="video/mp4" />
+                                Your browser does not support the video tag.
+                            </video>
                             <div className="p-6 bg-slate-100">
                                 <h4 className="text-xl font-bold text-ash-black">Project Name</h4>
                                 <p className="text-primary">Visual Identity Design</p>
                             </div>
-                        </div>
+                        </a>
                         <div className="project-card group rounded-2xl overflow-hidden">
                             <img
                                 src="/projects/project2.webp"

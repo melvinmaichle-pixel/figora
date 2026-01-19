@@ -30,6 +30,31 @@ h1, h2, h3, h4, h5, h6 {
 .works-page, .works-page * {
   font-family: 'Alika Misely', cursive !important;
 }
+
+/* Instagram cards equal sizing */
+.instagram-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 500px;
+}
+
+.instagram-card .instagram-media {
+  flex: 1;
+  height: 100% !important;
+  min-height: 480px !important;
+  max-width: 100% !important;
+}
+
+.instagram-card iframe {
+  height: 100% !important;
+  min-height: 480px !important;
+}
+
+.instagram-feed .grid {
+  align-items: stretch;
+}
+
 .about-page, .about-page * {
   font-family: 'Alika Misely', cursive !important;
 }

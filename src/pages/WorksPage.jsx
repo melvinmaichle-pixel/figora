@@ -1,23 +1,14 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Testimonials from "../components/Testimonials.jsx";
 import CallToAction from "../components/CallToAction.jsx";
-import { projects, projectCategories } from "../constants/index.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const WorksPage = () => {
-    const [activeCategory, setActiveCategory] = useState("all");
-    const [viewMode, setViewMode] = useState("portfolio"); // portfolio or casestudy
     const heroRef = useRef(null);
     const gridRef = useRef(null);
-
-    const filteredProjects =
-        activeCategory === "all"
-            ? projects
-            : projects.filter((p) => p.category === activeCategory);
 
     useEffect(() => {
         // Hero animation
@@ -35,20 +26,43 @@ const WorksPage = () => {
     }, []);
 
     useEffect(() => {
-        // Animate project cards when filter changes
-        const cards = gridRef.current.querySelectorAll(".project-card");
-        gsap.fromTo(
-            cards,
-            { y: 50, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                stagger: 0.1,
-                duration: 0.6,
-                ease: "power3.out",
+        // Load Instagram embed script
+        const script = document.createElement("script");
+        script.src = "https://www.instagram.com/embed.js";
+        script.async = true;
+        document.body.appendChild(script);
+
+        script.onload = () => {
+            if (window.instgrm) {
+                window.instgrm.Embeds.process();
             }
-        );
-    }, [activeCategory]);
+        };
+
+        return () => {
+            if (document.body.contains(script)) {
+                document.body.removeChild(script);
+            }
+        };
+    }, []);
+
+    // Animate cards when component mounts
+    useEffect(() => {
+        if (gridRef.current) {
+            const cards = gridRef.current.querySelectorAll(".instagram-card");
+            gsap.fromTo(
+                cards,
+                { y: 50, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    stagger: 0.1,
+                    duration: 0.6,
+                    ease: "power3.out",
+                    delay: 0.5,
+                }
+            );
+        }
+    }, []);
 
     return (
         <div className="works-page">
@@ -61,104 +75,110 @@ const WorksPage = () => {
                     </h1>
                     <p className="animate-in text-lg lg:text-xl text-dark-100 max-w-3xl">
                         Our portfolio reflects the passion, precision, and purpose we bring to
-                        every project.
+                        every project. Follow us on Instagram for our latest work.
                     </p>
                 </div>
-
-
             </section>
 
-            {/* View Mode Toggle */}
-            <section className="py-10">
-                <div className="container mx-auto px-5 flex justify-center gap-4">
-                    <button
-                        onClick={() => setViewMode("portfolio")}
-                        className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                            viewMode === "portfolio"
-                                ? "bg-primary text-white"
-                                : "bg-white text-dark-100 hover:bg-slate-50 shadow-sm"
-                        }`}
-                    >
-                        PORTFOLIO
-                    </button>
-                    <button
-                        onClick={() => setViewMode("casestudy")}
-                        className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                            viewMode === "casestudy"
-                                ? "bg-primary text-white"
-                                : "bg-white text-dark-100 hover:bg-slate-50 shadow-sm"
-                        }`}
-                    >
-                        CASE STUDY
-                    </button>
-                </div>
-            </section>
-
-            {/* Category Filter */}
-            <section className="category-filter py-10">
+            {/* Instagram Feed Section */}
+            <section className="instagram-feed py-10">
                 <div className="container mx-auto px-5">
-                    <div className="flex flex-wrap gap-4 justify-center">
-                        <button
-                            onClick={() => setActiveCategory("all")}
-                            className={`category-btn px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
-                                activeCategory === "all"
-                                    ? "bg-primary text-white"
-                                    : "bg-transparent border border-dark-100 text-dark-100 hover:border-primary hover:text-primary"
-                            }`}
+                    <div className="flex items-center justify-between mb-10">
+                        <h2 className="text-2xl lg:text-4xl font-bold text-ash-black">
+                            Recent Works from Instagram
+                        </h2>
+                        <a
+                            href="https://www.instagram.com/figora.co/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 text-primary hover:text-purple-700 transition-colors font-semibold"
                         >
-                            ALL
-                        </button>
-                        {projectCategories.map((category) => (
-                            <button
-                                key={category.id}
-                                onClick={() => setActiveCategory(category.slug)}
-                                className={`category-btn px-6 py-2 rounded-full font-semibold transition-all duration-300 ${
-                                    activeCategory === category.slug
-                                        ? "bg-primary text-white"
-                                        : "bg-transparent border border-dark-100 text-dark-100 hover:border-primary hover:text-primary"
-                                }`}
-                            >
-                                {category.name}
-                            </button>
-                        ))}
+                            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            @figora.co
+                        </a>
                     </div>
-                </div>
-            </section>
-
-            {/* Projects Grid */}
-            <section className="projects-grid py-10">
-                <div className="container mx-auto px-5">
-                    <h2 className="text-2xl lg:text-4xl font-bold text-ash-black mb-10">
-                        Explore Our Works!
-                    </h2>
 
                     <div
                         ref={gridRef}
-                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+                        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch"
                     >
-                        {filteredProjects.map((project) => (
-                            <Link
-                                key={project.id}
-                                to={`/works/${project.slug}`}
-                                className="project-card group block rounded-2xl overflow-hidden bg-white hover:bg-slate-50 transition-all duration-300 shadow-sm"
-                            >
-                                <div className="image-wrapper overflow-hidden">
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
-                                    />
-                                </div>
-                                <div className="p-6">
-                                    <h4 className="text-xl font-bold text-ash-black uppercase group-hover:text-primary transition-colors">
-                                        {project.title}
-                                    </h4>
-                                    {project.subtitle && (
-                                        <p className="text-dark-100 mt-2">{project.subtitle}</p>
-                                    )}
-                                </div>
-                            </Link>
-                        ))}
+                        <div className="instagram-card h-full">
+                            <blockquote
+                                className="instagram-media h-full"
+                                data-instgrm-captioned
+                                data-instgrm-permalink="https://www.instagram.com/reel/DTcp0lGjzvX/"
+                                data-instgrm-version="14"
+                                style={{
+                                    background: "#FFF",
+                                    border: 0,
+                                    borderRadius: "16px",
+                                    boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
+                                    margin: 0,
+                                    padding: 0,
+                                    width: "100%",
+                                    height: "100%",
+                                    minHeight: "500px",
+                                }}
+                            />
+                        </div>
+
+                        <div className="instagram-card h-full">
+                            <blockquote
+                                className="instagram-media h-full"
+                                data-instgrm-captioned
+                                data-instgrm-permalink="https://www.instagram.com/reel/DTKnwgbGFFq/"
+                                data-instgrm-version="14"
+                                style={{
+                                    background: "#FFF",
+                                    border: 0,
+                                    borderRadius: "16px",
+                                    boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
+                                    margin: 0,
+                                    padding: 0,
+                                    width: "100%",
+                                    height: "100%",
+                                    minHeight: "500px",
+                                }}
+                            />
+                        </div>
+
+                        <div className="instagram-card h-full">
+                            <blockquote
+                                className="instagram-media h-full"
+                                data-instgrm-captioned
+                                data-instgrm-permalink="https://www.instagram.com/reel/DTAvYh_ks5Q/"
+                                data-instgrm-version="14"
+                                style={{
+                                    background: "#FFF",
+                                    border: 0,
+                                    borderRadius: "16px",
+                                    boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
+                                    margin: 0,
+                                    padding: 0,
+                                    width: "100%",
+                                    height: "100%",
+                                    minHeight: "500px",
+                                }}
+                            />
+                        </div>
+                    </div>
+
+                    {/* Follow CTA */}
+                    <div className="text-center mt-12">
+                        <a
+                            href="https://www.instagram.com/figora.co/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-3 btn-gradient py-4 px-10 rounded-full font-semibold text-white transition-all duration-300 hover:scale-105"
+                            style={{ fontFamily: 'Alika Misely, cursive' }}
+                        >
+                            <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            FOLLOW US ON INSTAGRAM
+                        </a>
                     </div>
                 </div>
             </section>
