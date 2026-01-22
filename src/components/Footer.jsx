@@ -10,7 +10,7 @@ const Footer = () => {
                     {/* Brand Column */}
                     <div className="brand-col col-span-2 sm:col-span-2 lg:col-span-1">
                         <Link to="/">
-                            <img src="/fig.svg" alt="Figora logo" className="h-8 sm:h-10 mb-4 sm:mb-6" />
+                            <img src="/figr.svg" alt="Figora logo" className="h-8 sm:h-10 mb-4 sm:mb-6" />
                         </Link>
                         <p className="text-dark-100 mb-4 sm:mb-6 text-sm sm:text-base">
                             Design with Intent,

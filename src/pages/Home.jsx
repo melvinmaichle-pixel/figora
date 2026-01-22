@@ -8,14 +8,15 @@ import Testimonials from "../components/Testimonials.jsx";
 import Works from "../components/Works.jsx";
 import BlogPreview from "../components/BlogPreview.jsx";
 import CallToAction from "../components/CallToAction.jsx";
+import Team from "../components/Team.jsx";
 
 const Home = () => {
     return (
         <>
             <Hero />
-            
             <Performance />
             <Showcase />
+            <Team />
             <Solutions />
             <Features />
             <Clients />

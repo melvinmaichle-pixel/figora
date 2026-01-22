@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { services } from "../constants/index.js";
+
+gsap.registerPlugin(ScrollTrigger);
 
 // Custom descriptions for hover reveal
 const serviceDescriptions = {
@@ -31,7 +36,7 @@ const Solutions = () => {
                         <Link
                             key={service.id}
                             to={`/services/${service.slug}`}
-                            className="solution-card group flex flex-col lg:flex-row items-start gap-3 sm:gap-4 lg:gap-6 py-5 sm:py-6 lg:py-8 border-b border-slate-200 px-3 sm:px-4 rounded-lg transition-all duration-300 bg-slate-100"
+                            className="solution-card group flex flex-col lg:flex-row items-start gap-3 sm:gap-4 lg:gap-6 py-5 sm:py-6 lg:py-8 border-b border-slate-200 px-3 sm:px-4 rounded-lg transition-all duration-[50ms] bg-slate-100"
                             onMouseEnter={() => setHoveredService(service.title)}
                             onMouseLeave={() => setHoveredService(null)}
                         >
@@ -45,7 +50,7 @@ const Solutions = () => {
                                 {/* Description that appears under text on hover */}
                                 {serviceDescriptions[service.title] && (
                                     <div 
-                                        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                                        className={`overflow-hidden transition-all duration-[50ms] ease-in-out ${
                                             hoveredService === service.title ? 'max-h-40 mt-3 sm:mt-4 opacity-100' : 'max-h-0 opacity-0'
                                         }`}
                                     >
@@ -55,7 +60,7 @@ const Solutions = () => {
                                     </div>
                                 )}
                             </div>
-                            <div className="solution-image hidden lg:block lg:w-32 h-20 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-300 self-center">
+                            <div className="solution-image hidden lg:block lg:w-32 h-20 rounded-xl overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-[50ms] self-center">
                                 <img
                                     src={service.image}
                                     alt={service.title}

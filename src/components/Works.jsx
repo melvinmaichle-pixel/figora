@@ -3,7 +3,8 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const Works = () => {
-    const gridRef = useRef(null);
+    const marqueeRef = useRef(null);
+    const marqueeInnerRef = useRef(null);
 
     useEffect(() => {
         // Load Instagram embed script
@@ -25,27 +26,50 @@ const Works = () => {
         };
     }, []);
 
-    // Animate cards when component mounts
+    // Infinite marquee animation
     useEffect(() => {
-        if (gridRef.current) {
-            const cards = gridRef.current.querySelectorAll(".instagram-card");
-            gsap.fromTo(
-                cards,
-                { y: 50, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    stagger: 0.1,
-                    duration: 0.6,
-                    ease: "power3.out",
-                    delay: 0.3,
-                }
-            );
+        if (marqueeInnerRef.current) {
+            const marqueeContent = marqueeInnerRef.current;
+            const marqueeWidth = marqueeContent.scrollWidth / 2;
+
+            gsap.to(marqueeContent, {
+                x: -marqueeWidth,
+                duration: 30,
+                ease: "none",
+                repeat: -1,
+            });
         }
     }, []);
 
+    const instagramCards = [
+        "https://www.instagram.com/reel/DTcp0lGjzvX/?autoplay=1",
+        "https://www.instagram.com/reel/DTKnwgbGFFq/?autoplay=1",
+        "https://www.instagram.com/reel/DTAvYh_ks5Q/?autoplay=1",
+    ];
+
+    const CardContent = ({ url }) => (
+        <div className="instagram-card flex-shrink-0 w-[300px] sm:w-[350px] lg:w-[400px] h-[400px] sm:h-[450px] lg:h-[500px]">
+            <blockquote
+                className="instagram-media h-full"
+                data-instgrm-captioned
+                data-instgrm-permalink={url}
+                data-instgrm-version="14"
+                style={{
+                    background: "#FFF",
+                    border: 0,
+                    borderRadius: "12px",
+                    boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
+                    margin: 0,
+                    padding: 0,
+                    width: "100%",
+                    height: "100%",
+                }}
+            />
+        </div>
+    );
+
     return (
-        <section id="works" className="works-section py-12 sm:py-16 lg:py-32">
+        <section id="works" className="works-section py-12 sm:py-16 lg:py-32 overflow-hidden">
             <div className="container mx-auto px-4 sm:px-5">
                 <div className="section-header mb-8 sm:mb-12 lg:mb-16">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
@@ -72,74 +96,28 @@ const Works = () => {
                         </a>
                     </div>
                 </div>
+            </div>
 
-                {/* Instagram Embed Grid */}
-                <div
-                    ref={gridRef}
-                    className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 items-stretch"
+            {/* Infinite Marquee */}
+            <div ref={marqueeRef} className="w-full overflow-hidden">
+                <div 
+                    ref={marqueeInnerRef}
+                    className="flex gap-6 sm:gap-8"
+                    style={{ width: "fit-content" }}
                 >
-                    <div className="instagram-card h-full">
-                        <blockquote
-                            className="instagram-media h-full"
-                            data-instgrm-captioned
-                            data-instgrm-permalink="https://www.instagram.com/reel/DTcp0lGjzvX/?autoplay=1"
-                            data-instgrm-version="14"
-                            style={{
-                                background: "#FFF",
-                                border: 0,
-                                borderRadius: "12px",
-                                boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
-                                margin: 0,
-                                padding: 0,
-                                width: "100%",
-                                height: "100%",
-                                minHeight: "350px",
-                            }}
-                        />
-                    </div>
-
-                    <div className="instagram-card h-full">
-                        <blockquote
-                            className="instagram-media h-full"
-                            data-instgrm-captioned
-                            data-instgrm-permalink="https://www.instagram.com/reel/DTKnwgbGFFq/?autoplay=1"
-                            data-instgrm-version="14"
-                            style={{
-                                background: "#FFF",
-                                border: 0,
-                                borderRadius: "12px",
-                                boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
-                                margin: 0,
-                                padding: 0,
-                                width: "100%",
-                                height: "100%",
-                                minHeight: "350px",
-                            }}
-                        />
-                    </div>
-
-                    <div className="instagram-card h-full">
-                        <blockquote
-                            className="instagram-media h-full"
-                            data-instgrm-captioned
-                            data-instgrm-permalink="https://www.instagram.com/reel/DTAvYh_ks5Q/?autoplay=1"
-                            data-instgrm-version="14"
-                            style={{
-                                background: "#FFF",
-                                border: 0,
-                                borderRadius: "12px",
-                                boxShadow: "0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15)",
-                                margin: 0,
-                                padding: 0,
-                                width: "100%",
-                                height: "100%",
-                                minHeight: "350px",
-                            }}
-                        />
-                    </div>
+                    {/* Original cards */}
+                    {instagramCards.map((url, index) => (
+                        <CardContent key={`card-${index}`} url={url} />
+                    ))}
+                    {/* Duplicated cards for seamless loop */}
+                    {instagramCards.map((url, index) => (
+                        <CardContent key={`card-dup-${index}`} url={url} />
+                    ))}
                 </div>
+            </div>
 
-                {/* Explore CTA */}
+            {/* Explore CTA */}
+            <div className="container mx-auto px-4 sm:px-5">
                 <div className="text-center mt-8 sm:mt-12">
                     <Link
                         to="/works"

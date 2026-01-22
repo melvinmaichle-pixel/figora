@@ -1,16 +1,16 @@
-/* Philosophy card title hover gradient with !important for cross-browser */
+/* Philosophy card title hover gradient */
 .philosophy-title-hoverable {
   transition: background 0.3s, -webkit-text-fill-color 0.3s, color 0.3s;
 }
 .philosophy-title-hoverable:hover {
-  background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-  color: transparent !important;
+  background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 .navbar, .navbar * {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 /* Apply Alika Misely font to subtexts on Home page */
 .home-page p,
@@ -18,17 +18,17 @@
 .home-page .subtitle,
 .home-page .description,
 .home-page .text-dark-100 {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 /* Apply Alika Misely font to all headings */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 .services-page, .services-page * {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 .works-page, .works-page * {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 
 /* Instagram cards equal sizing */
@@ -92,10 +92,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .about-page, .about-page * {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 .blog-page, .blog-page * {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 @font-face {
   font-family: "Alika Misely";
@@ -104,7 +104,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .contact-page, .contact-page * {
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
 }
 @import "tailwindcss";
 
@@ -138,6 +138,10 @@ h1, h2, h3, h4, h5, h6 {
     #8A00C2 0%,
     #0000AA 100%
   );
+  --font-alika: "Alika Misely", cursive;
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
 }
 
 @theme {
@@ -167,7 +171,26 @@ html, body {
   scroll-behavior: smooth;
   background: linear-gradient(135deg, #ffffff 0%, #f8fafc 25%, #f1f5f9 50%, #e2e8f0 100%);
   color: var(--color-ash-black);
-  font-family: 'Alika Misely', cursive !important;
+  font-family: var(--font-alika);
+  font-size: 14px;
+}
+
+@media (min-width: 375px) {
+  html, body {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 640px) {
+  html, body {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html, body {
+    font-size: 16px;
+  }
 }
 
 /* Prevent overflow from any elements */
@@ -179,6 +202,22 @@ html, body {
 .container {
   max-width: 100%;
   overflow-x: hidden;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
 }
 
 @utility flex-center {
@@ -211,10 +250,31 @@ html, body {
 
 @layer components {
   header {
-    @apply w-screen fixed top-0 left-0 z-50 flex-center bg-white/90 backdrop-blur-md min-h-[7vh] shadow-sm;
+    @apply w-screen fixed top-0 left-0 z-50 flex-center bg-white/90 backdrop-blur-md shadow-sm;
+    min-height: 56px;
+    
+    @media (min-width: 640px) {
+      min-height: 64px;
+    }
+    
+    @media (min-width: 1024px) {
+      min-height: 7vh;
+    }
 
     nav {
-      @apply container mx-auto flex-between px-5 2xl:px-0;
+      @apply container mx-auto flex-between;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      
+      @media (min-width: 640px) {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+      
+      @media (min-width: 1536px) {
+        padding-left: 0;
+        padding-right: 0;
+      }
 
       img {
         @apply cursor-pointer hover:-translate-y-0.5 transition-all duration-300 ease-in-out;
@@ -225,58 +285,93 @@ html, body {
       }
 
       ul {
-        @apply flex-center gap-8;
+        @apply flex-center gap-4 lg:gap-8;
 
         a {
-          @apply hidden md:block text-ash-black opacity-80 font-regular text-sm cursor-pointer hover:opacity-100 hover:text-primary transition-all duration-300 ease-in-out;
+          @apply hidden lg:block text-ash-black opacity-80 font-regular text-sm cursor-pointer hover:opacity-100 hover:text-primary transition-all duration-300 ease-in-out;
         }
       }
+    }
+    
+    /* Mobile menu button touch target */
+    .mobile-menu-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 
   #hero {
-    @apply h-screen w-full col-center mt-0 relative overflow-hidden p-0;
+    @apply h-screen w-full col-center mt-0 overflow-hidden p-0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
 
     .hero-media {
-      @apply absolute top-0 left-0 w-full h-full;
+      @apply absolute top-0 left-0 w-full h-full flex items-center justify-center;
 
       video {
         @apply w-full h-full object-cover;
       }
 
       .hero-mask {
-        @apply absolute top-0 left-0 w-full h-full;
+        @apply absolute inset-0 flex items-center justify-center;
+        background-color: #ffffff;
+        padding: 0.5rem 1rem 1.5rem 1rem;
+        
+        @media (min-width: 375px) {
+          padding: 0.5rem 1.5rem 2rem 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+          padding: 0.5rem 2rem 2rem 2rem;
+        }
 
         img {
-          @apply w-full h-full;
-          object-fit: cover;
-          object-position: center center;
+          @apply max-w-full max-h-full;
+          object-fit: contain;
+          object-position: center;
+          max-width: 85%;
+          
+          @media (min-width: 640px) {
+            max-width: 100%;
+          }
         }
       }
     }
 
     .hero-bottom-content {
-      @apply text-center z-10 pb-0;
-      margin-top: 12px;
-      padding-left: 12px;
-      padding-right: 12px;
+      @apply absolute bottom-8 sm:bottom-12 lg:bottom-16 left-0 right-0 text-center z-10 flex flex-col items-center justify-center gap-1 sm:gap-2;
+      padding-left: 24px;
+      padding-right: 24px;
+      
+      .hero-tagline {
+        @apply text-ash-black font-semibold text-base sm:text-lg md:text-xl lg:text-3xl mb-0;
+        font-family: var(--font-alika);
+      }
+      
+      .hero-btn {
+        font-family: var(--font-alika) !important;
+      }
       
       @media (min-width: 375px) {
-        margin-top: 16px;
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 32px;
+        padding-right: 32px;
       }
       
       @media (min-width: 640px) {
-        margin-top: 24px;
-        padding-left: 24px;
-        padding-right: 24px;
+        margin-top: 8px;
+        padding-left: 48px;
+        padding-right: 48px;
       }
       
       @media (min-width: 1024px) {
-        margin-top: 32px;
-        padding-left: 0;
-        padding-right: 0;
+        margin-top: 12px;
+        padding-left: 64px;
+        padding-right: 64px;
       }
 
       .hero-tagline {
@@ -294,7 +389,7 @@ html, body {
       font-size: 12px;
       margin-bottom: 12px;
       background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%);
-      font-family: 'Alika Misely', cursive !important;
+      font-family: var(--font-alika);
       
       @media (min-width: 375px) {
         padding: 10px 24px;
@@ -339,29 +434,29 @@ html, body {
 
   /* Gradient button class for reuse across site */
   .btn-gradient {
-    background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%) !important;
-    color: white !important;
-    transition: all 0.3s ease-in-out;
+    background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%);
+    color: white;
+    transition: all var(--transition-normal);
   }
 
   .btn-gradient:hover {
-    background: linear-gradient(90deg, #0000AA 0%, #8A00C2 100%) !important;
+    background: linear-gradient(90deg, #0000AA 0%, #8A00C2 100%);
   }
 
   /* Gradient outline button */
   .btn-gradient-outline {
-    background: transparent !important;
-    border: 2px solid #8A00C2 !important;
-    color: #1a1a1a !important;
+    background: transparent;
+    border: 2px solid #8A00C2;
+    color: #1a1a1a;
     -webkit-text-fill-color: #1a1a1a;
-    transition: all 0.3s ease-in-out;
+    transition: all var(--transition-normal);
   }
 
   .btn-gradient-outline:hover {
-    background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%) !important;
+    background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%);
     -webkit-text-fill-color: white;
-    color: white !important;
-    border-color: transparent !important;
+    color: white;
+    border-color: transparent;
   }
 
   #product-viewer {
@@ -405,14 +500,16 @@ html, body {
   }
 
   .showcase-pin-wrapper {
-    @apply relative z-10 bg-white;
+    @apply relative;
+    z-index: 5;
   }
 
   #showcase {
-    @apply relative min-h-[60vh] sm:min-h-[70vh] lg:min-h-screen flex items-center justify-center pt-4 mt-0 pb-10 sm:pb-16 bg-white;
+    @apply relative flex items-center justify-center py-8 sm:py-12;
+    min-height: auto;
 
     .content {
-      @apply relative z-10 bg-white font-semibold text-base sm:text-lg lg:text-xl text-dark-100 w-full;
+      @apply relative z-10 font-semibold text-base sm:text-lg lg:text-xl text-dark-100 w-full;
 
       .wrapper {
         @apply container mx-auto px-4 sm:px-5 2xl:px-0 flex items-center justify-center;
@@ -437,10 +534,14 @@ html, body {
   }
 
   #performance {
-    @apply w-full overflow-hidden flex flex-col items-center relative z-20;
+    @apply w-full overflow-visible flex flex-col items-center;
+    position: relative;
+    z-index: 10;
+    margin-top: 100vh;
 
     .stories-container {
-      @apply w-full bg-ash-black px-4 sm:px-6 lg:px-8 rounded-t-3xl sm:rounded-t-[3rem] lg:rounded-t-[4rem] h-screen flex flex-col items-center pt-6 sm:pt-8 lg:pt-10;
+      @apply w-full px-4 sm:px-6 lg:px-8 rounded-t-3xl sm:rounded-t-[3rem] lg:rounded-t-[4rem] h-screen flex flex-col items-center pt-6 sm:pt-8 lg:pt-10;
+      background-color: #170D25;
     }
 
     h2 {
@@ -448,38 +549,122 @@ html, body {
     }
 
     .wrapper {
-      @apply w-full max-w-6xl h-[50vh] sm:h-[55vh] md:h-[55vh] lg:h-[60vh] relative mx-auto;
+      @apply w-full max-w-6xl relative mx-auto;
+      height: 45vh;
+      
+      @media (min-width: 375px) {
+        height: 48vh;
+      }
+      
+      @media (min-width: 640px) {
+        height: 55vh;
+      }
+      
+      @media (min-width: 768px) {
+        height: 55vh;
+      }
+      
+      @media (min-width: 1024px) {
+        height: 60vh;
+      }
 
       img {
-        @apply max-w-16 sm:max-w-24 md:max-w-32 lg:max-w-[20rem] 2xl:max-w-[24rem] object-cover object-center rounded-xl sm:rounded-2xl lg:rounded-3xl;
+        @apply object-cover object-center;
+        max-width: 3.5rem;
+        border-radius: 0.5rem;
+        
+        @media (min-width: 375px) {
+          max-width: 4rem;
+          border-radius: 0.75rem;
+        }
+        
+        @media (min-width: 640px) {
+          max-width: 6rem;
+          border-radius: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+          max-width: 8rem;
+          border-radius: 1.25rem;
+        }
+        
+        @media (min-width: 1024px) {
+          max-width: 20rem;
+          border-radius: 1.5rem;
+        }
+        
+        @media (min-width: 1536px) {
+          max-width: 24rem;
+        }
       }
 
       .p1 {
-        @apply absolute top-[5%] left-[10%] z-[1] max-sm:left-[2%];
+        @apply absolute z-[1];
+        top: 5%;
+        left: 2%;
+        
+        @media (min-width: 640px) {
+          left: 10%;
+        }
       }
 
       .p2 {
-        @apply absolute top-[8%] right-[10%] z-[3] max-sm:right-[2%];
+        @apply absolute z-[3];
+        top: 8%;
+        right: 2%;
+        
+        @media (min-width: 640px) {
+          right: 10%;
+        }
       }
 
       .p3 {
-        @apply absolute top-[35%] right-[15%] z-[2] max-sm:right-[5%];
+        @apply absolute z-[2];
+        top: 35%;
+        right: 5%;
+        
+        @media (min-width: 640px) {
+          right: 15%;
+        }
       }
 
       .p4 {
-        @apply absolute top-[65%] right-[20%] z-[1] max-sm:right-[10%];
+        @apply absolute z-[1];
+        top: 65%;
+        right: 10%;
+        
+        @media (min-width: 640px) {
+          right: 20%;
+        }
       }
 
       .p5 {
-        @apply absolute top-[25%] left-1/2 -translate-x-1/2 scale-125 z-[4];
+        @apply absolute top-[25%] left-1/2 -translate-x-1/2 z-[4];
+        transform: translateX(-50%) scale(1.1);
+        
+        @media (min-width: 640px) {
+          transform: translateX(-50%) scale(1.25);
+        }
       }
 
       .p6 {
-        @apply absolute top-[38%] left-[12%] z-[2] max-sm:left-[3%];
+        @apply absolute z-[2];
+        top: 38%;
+        left: 3%;
+        
+        @media (min-width: 640px) {
+          left: 12%;
+        }
       }
 
       .p7 {
-        @apply absolute top-[68%] left-[18%] z-[3] max-sm:left-[8%];
+        @apply absolute z-[3];
+        top: 68%;
+        left: 8%;
+        
+        @media (min-width: 640px) {
+          left: 18%;
+        }
       }
     }
 
@@ -496,18 +681,24 @@ html, body {
     @apply pt-4 sm:pt-8 relative overflow-hidden;
 
     h2 {
-      @apply text-ash-black font-semibold text-xl sm:text-2xl md:text-3xl lg:text-7xl text-center max-w-xs sm:max-w-md md:max-w-xl lg:max-w-3xl mx-auto px-4;
+      @apply text-ash-black font-semibold text-2xl sm:text-3xl md:text-4xl lg:text-8xl text-center max-w-xs sm:max-w-md md:max-w-xl lg:max-w-3xl mx-auto px-4 mb-0;
+      font-family: var(--font-alika);
     }
 
     #f-canvas {
-      @apply !w-full !h-[60vh] sm:!h-[70vh] lg:!h-dvh relative z-40;
+      @apply !w-full !h-dvh relative z-40 -mt-8 sm:-mt-12 lg:-mt-16;
     }
 
     .box {
-      @apply max-w-[140px] sm:max-w-[180px] md:max-w-[200px] lg:max-w-xs absolute;
+      @apply max-w-[160px] sm:max-w-[200px] md:max-w-[240px] lg:max-w-sm absolute;
 
       p {
-        @apply text-[10px] sm:text-xs md:text-sm lg:text-base font-semibold text-dark-100 leading-tight;
+        @apply text-xs sm:text-sm md:text-base lg:text-lg font-semibold leading-tight;
+        font-family: var(--font-alika);
+        background: linear-gradient(90deg, #8A00C2 0%, #0000AA 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
     }
   }

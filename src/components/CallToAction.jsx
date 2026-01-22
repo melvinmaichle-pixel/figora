@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -8,8 +9,9 @@ gsap.registerPlugin(ScrollTrigger);
 const CallToAction = () => {
     const sectionRef = useRef(null);
 
-    useEffect(() => {
+    useGSAP(() => {
         const section = sectionRef.current;
+        if (!section) return;
 
         gsap.fromTo(
             section.querySelectorAll(".animate-cta"),
@@ -23,10 +25,11 @@ const CallToAction = () => {
                     trigger: section,
                     start: "top 80%",
                     toggleActions: "play none none reverse",
+                    invalidateOnRefresh: true,
                 },
             }
         );
-    }, []);
+    }, { scope: sectionRef, dependencies: [] });
 
     return (
         <section

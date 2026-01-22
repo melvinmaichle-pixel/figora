@@ -1,4 +1,7 @@
-// Navigation Links (Updated for Agency)
+/**
+ * Navigation Links for the main site navigation
+ * @type {Array<{label: string, path: string}>}
+ */
 const navLinks = [
     { label: "About Us", path: "/about-us" },
     { label: "Services", path: "/services" },
@@ -7,7 +10,47 @@ const navLinks = [
     { label: "Contact", path: "/contact-us" },
 ];
 
-// Services Data
+/**
+ * Social media links for the agency
+ * @type {Object<string, {url: string, label: string}>}
+ */
+const socialLinks = {
+    whatsapp: {
+        url: "https://wa.me/918891182030",
+        label: "Contact us on WhatsApp",
+    },
+    instagram: {
+        url: "https://instagram.com/figora.in",
+        label: "Follow us on Instagram",
+    },
+    linkedin: {
+        url: "https://linkedin.com/company/figora",
+        label: "Connect with us on LinkedIn",
+    },
+    facebook: {
+        url: "https://facebook.com/figora",
+        label: "Like us on Facebook",
+    },
+};
+
+/**
+ * Contact information for the agency
+ * @type {Object}
+ */
+const contactInfo = {
+    email: "hello@figora.com",
+    phone: "+91 8891182030",
+    phoneHref: "tel:+918891182030",
+    address: {
+        line1: "Figora Digital Agency",
+        line2: "Thrissur, Kerala",
+    },
+};
+
+/**
+ * Services offered by the agency
+ * @type {Array<{id: number, title: string, slug: string, description: string, image: string, subServices: string[]}>}
+ */
 const services = [
     {
         id: 1,
@@ -51,8 +94,8 @@ const services = [
     },
     {
         id: 6,
-        title: "Production",
-        slug: "production",
+        title: "UI/UX Design",
+        slug: "ui-ux-design",
         description: "We design intuitive, user-centered interfaces that make every click feel effortless. From layout to flow, every detail is crafted to boost engagement and conversion.",
         image: "/14.png",
         subServices: ["Web Design", "App Design", "Design Systems"],
@@ -60,7 +103,7 @@ const services = [
     {
         id: 7,
         title: "Production",
-        slug: "production-photography",
+        slug: "production",
         description: "Lights, camera, conversion. We shoot scroll-worthy visuals that tell your story and elevate your brand's look instantly.",
         image: "/services/production.webp",
         subServices: ["Photography", "Videography", "Event Coverage"],
@@ -440,14 +483,15 @@ const quickLinks = [
     { label: "About Us", link: "/about-us" },
     { label: "Services", link: "/services" },
     { label: "Our Works", link: "/works" },
+    { label: "Ideas", link: "/ideas" },
     { label: "Contact Us", link: "/contact-us" },
-    { label: "Careers", link: "/about-us#careers" },
 ];
 
 export {
     blogCategories,
     blogPosts,
     clients,
+    contactInfo,
     faqs,
     features,
     featureSequence,
@@ -462,6 +506,7 @@ export {
     projects,
     quickLinks,
     services,
+    socialLinks,
     teamMembers,
     teamPhilosophy,
     testimonials,

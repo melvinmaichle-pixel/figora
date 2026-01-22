@@ -1,12 +1,15 @@
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { clients } from "../constants/index.js";
 
 const Clients = () => {
     const marqueeRef = useRef(null);
 
-    useEffect(() => {
+    useGSAP(() => {
         const marquee = marqueeRef.current;
+        if (!marquee) return;
+        
         const track = marquee.querySelector(".clients-track");
 
         // Clone items for seamless loop
@@ -16,7 +19,7 @@ const Clients = () => {
             duration: 20,
             repeat: -1,
         });
-    }, []);
+    }, { scope: marqueeRef, dependencies: [] });
 
     return (
         <section id="clients" className="clients-section py-12 sm:py-16 lg:py-20">

@@ -1,21 +1,11 @@
-import { useState, useEffect } from "react";
+import { useScrollVisibility } from "../hooks/useScrollVisibility";
 
+/**
+ * Scroll to Top Button Component
+ * Uses optimized scroll detection with requestAnimationFrame
+ */
 const ScrollToTop = () => {
-    const [isVisible, setIsVisible] = useState(false);
-
-    // Show button when page is scrolled down
-    useEffect(() => {
-        const toggleVisibility = () => {
-            if (window.scrollY > 300) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
-        };
-
-        window.addEventListener("scroll", toggleVisibility);
-        return () => window.removeEventListener("scroll", toggleVisibility);
-    }, []);
+    const isVisible = useScrollVisibility(300);
 
     const scrollToTop = () => {
         window.scrollTo({
@@ -27,13 +17,12 @@ const ScrollToTop = () => {
     return (
         <button
             onClick={scrollToTop}
-            className={`fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl cursor-pointer ${
+            className={`fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-110 hover:shadow-xl cursor-pointer btn-gradient ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
             }`}
-            style={{
-                background: "linear-gradient(90deg, #8A00C2 0%, #0000AA 100%)",
-            }}
-            aria-label="Scroll to top"
+            aria-label="Scroll to top of page"
+            aria-hidden={!isVisible}
+            tabIndex={isVisible ? 0 : -1}
         >
             <svg
                 className="w-6 h-6 text-white"
@@ -41,6 +30,7 @@ const ScrollToTop = () => {
                 stroke="currentColor"
                 viewBox="0 0 24 24"
                 strokeWidth={2.5}
+                aria-hidden="true"
             >
                 <path
                     strokeLinecap="round"
