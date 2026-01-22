@@ -1,9 +1,50 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Counter component for animated numbers
+const AnimatedCounter = ({ target, suffix = "", duration = 2 }) => {
+    const [count, setCount] = useState(0);
+    const counterRef = useRef(null);
+    const hasAnimated = useRef(false);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries[0].isIntersecting && !hasAnimated.current) {
+                    hasAnimated.current = true;
+                    
+                    // Animate count from 0 to target
+                    const obj = { value: 0 };
+                    gsap.to(obj, {
+                        value: target,
+                        duration: duration,
+                        ease: "power2.out",
+                        onUpdate: () => {
+                            setCount(Math.floor(obj.value));
+                        },
+                    });
+                }
+            },
+            { threshold: 0.5 }
+        );
+
+        if (counterRef.current) {
+            observer.observe(counterRef.current);
+        }
+
+        return () => observer.disconnect();
+    }, [target, duration]);
+
+    return (
+        <span ref={counterRef}>
+            {count}{suffix}
+        </span>
+    );
+};
 
 const Showcase = () => {
     const sectionRef = useRef(null);
@@ -41,19 +82,19 @@ const Showcase = () => {
                         <div className="flex gap-4 sm:gap-6 lg:gap-8 justify-center items-center flex-wrap px-4" role="list" aria-label="Company statistics">
                             <div className="stat-card flex-shrink-0 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 min-w-[140px] sm:min-w-[180px] lg:min-w-[200px] text-center shadow-sm" role="listitem">
                                 <h3 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-primary mb-1 sm:mb-2">
-                                    30+
+                                    <AnimatedCounter target={30} suffix="+" duration={2} />
                                 </h3>
                                 <p className="text-xs sm:text-sm lg:text-base text-dark-100" style={{ fontFamily: 'Alika Misely, cursive' }}>clients</p>
                             </div>
                             <div className="stat-card flex-shrink-0 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 min-w-[140px] sm:min-w-[180px] lg:min-w-[200px] text-center shadow-sm" role="listitem">
                                 <h3 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-primary mb-1 sm:mb-2">
-                                    3+
+                                    <AnimatedCounter target={3} suffix="+" duration={1.5} />
                                 </h3>
                                 <p className="text-xs sm:text-sm lg:text-base text-dark-100" style={{ fontFamily: 'Alika Misely, cursive' }}>countries</p>
                             </div>
                             <div className="stat-card flex-shrink-0 bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 lg:p-8 min-w-[140px] sm:min-w-[180px] lg:min-w-[200px] text-center shadow-sm" role="listitem">
                                 <h3 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-primary mb-1 sm:mb-2">
-                                    175
+                                    <AnimatedCounter target={175} suffix="" duration={2.5} />
                                 </h3>
                                 <p className="text-xs sm:text-sm lg:text-base text-dark-100" style={{ fontFamily: 'Alika Misely, cursive' }}>ROAS</p>
                             </div>
