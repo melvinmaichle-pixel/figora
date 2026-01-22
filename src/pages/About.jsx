@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CallToAction from "../components/CallToAction.jsx";
@@ -10,45 +10,54 @@ const About = () => {
     const heroRef = useRef(null);
     const journeyRef = useRef(null);
 
-    useLayoutEffect(() => {
-        // Small delay to ensure DOM is ready
-        const ctx = gsap.context(() => {
-            // Hero animation
-            gsap.fromTo(
-                heroRef.current.querySelectorAll(".animate-in"),
-                { y: 50, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    stagger: 0.2,
-                    duration: 1,
-                    ease: "power3.out",
-                    delay: 0.1,
-                }
-            );
-
-            // Journey sections animation
-            const journeySections = journeyRef.current.querySelectorAll(".journey-step");
-            journeySections.forEach((section) => {
+    useEffect(() => {
+        // Refresh ScrollTrigger to recalculate positions after navigation
+        ScrollTrigger.refresh();
+        
+        // Small timeout to ensure DOM is fully ready after route change
+        const timer = setTimeout(() => {
+            const ctx = gsap.context(() => {
+                // Hero animation
                 gsap.fromTo(
-                    section,
-                    { x: -50, opacity: 0 },
+                    heroRef.current?.querySelectorAll(".animate-in"),
+                    { y: 50, opacity: 0 },
                     {
-                        x: 0,
+                        y: 0,
                         opacity: 1,
-                        duration: 0.8,
-                        scrollTrigger: {
-                            trigger: section,
-                            start: "top 85%",
-                            end: "bottom 60%",
-                            toggleActions: "play none none reverse",
-                        },
+                        stagger: 0.2,
+                        duration: 1,
+                        ease: "power3.out",
                     }
                 );
-            });
-        });
 
-        return () => ctx.revert();
+                // Journey sections animation
+                const journeySections = journeyRef.current?.querySelectorAll(".journey-step");
+                journeySections?.forEach((section) => {
+                    gsap.fromTo(
+                        section,
+                        { x: -50, opacity: 0 },
+                        {
+                            x: 0,
+                            opacity: 1,
+                            duration: 0.8,
+                            scrollTrigger: {
+                                trigger: section,
+                                start: "top 85%",
+                                end: "bottom 60%",
+                                toggleActions: "play none none reverse",
+                            },
+                        }
+                    );
+                });
+            });
+
+            return () => ctx.revert();
+        }, 100);
+
+        return () => {
+            clearTimeout(timer);
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        };
     }, []);
 
     return (

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,6 +10,23 @@ gsap.registerPlugin(ScrollTrigger);
 const Performance = () => {
     const isMobile = useMediaQuery({ query: "(max-width: 1024px)" });
     const sectionRef = useRef(null);
+
+    // Reset hero visibility on mount (when navigating to home page)
+    useEffect(() => {
+        const heroEl = document.querySelector("#hero");
+        if (heroEl) {
+            heroEl.style.visibility = "visible";
+            heroEl.style.opacity = "1";
+        }
+        
+        // Refresh ScrollTrigger after navigation
+        ScrollTrigger.refresh();
+        
+        return () => {
+            // Clean up ScrollTrigger instances on unmount
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        };
+    }, []);
 
     useGSAP(
         () => {

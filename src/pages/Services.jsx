@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -11,44 +11,53 @@ const Services = () => {
     const heroRef = useRef(null);
     const servicesRef = useRef(null);
 
-    useLayoutEffect(() => {
-        const ctx = gsap.context(() => {
-            // Hero animation
-            gsap.fromTo(
-                heroRef.current.querySelectorAll(".animate-in"),
-                { y: 50, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    stagger: 0.2,
-                    duration: 1,
-                    ease: "power3.out",
-                    delay: 0.1,
-                }
-            );
-
-            // Services cards animation
-            const serviceCards = servicesRef.current.querySelectorAll(".service-card");
-            serviceCards.forEach((card, index) => {
+    useEffect(() => {
+        // Refresh ScrollTrigger to recalculate positions after navigation
+        ScrollTrigger.refresh();
+        
+        const timer = setTimeout(() => {
+            const ctx = gsap.context(() => {
+                // Hero animation
                 gsap.fromTo(
-                    card,
-                    { y: 40, opacity: 0 },
+                    heroRef.current?.querySelectorAll(".animate-in"),
+                    { y: 50, opacity: 0 },
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.6,
-                        delay: index * 0.05,
-                        scrollTrigger: {
-                            trigger: card,
-                            start: "top 90%",
-                            toggleActions: "play none none reverse",
-                        },
+                        stagger: 0.2,
+                        duration: 1,
+                        ease: "power3.out",
                     }
                 );
-            });
-        });
 
-        return () => ctx.revert();
+                // Services cards animation
+                const serviceCards = servicesRef.current?.querySelectorAll(".service-card");
+                serviceCards?.forEach((card, index) => {
+                    gsap.fromTo(
+                        card,
+                        { y: 40, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.6,
+                            delay: index * 0.05,
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top 90%",
+                                toggleActions: "play none none reverse",
+                            },
+                        }
+                    );
+                });
+            });
+
+            return () => ctx.revert();
+        }, 100);
+
+        return () => {
+            clearTimeout(timer);
+            ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+        };
     }, []);
 
     return (
