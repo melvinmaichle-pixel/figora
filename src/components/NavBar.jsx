@@ -22,8 +22,9 @@ const NavBar = () => {
                 <Link to="/" className="logo" aria-label="Figora Home">
                     <span className="text-gradient font-bold text-xl sm:text-2xl">Figora</span>
                 </Link>
-                <div className="flex items-center gap-8 ml-auto">
-                    <ul className="desktop-nav hidden lg:flex items-center gap-8" role="menubar">
+                <div className="flex items-center gap-4 md:gap-8 ml-auto">
+                    {/* Desktop Nav - Shows on desktop (769px+) */}
+                    <ul className="desktop-nav hidden md:flex items-center gap-4 lg:gap-8" role="menubar">
                         {navLinks.map(({ label, path }) => (
                             <li key={label} role="none">
                                 <Link
@@ -39,15 +40,15 @@ const NavBar = () => {
                     </ul>
                     <Link
                         to="/admin"
-                        className="magnetic-btn hidden lg:inline-block btn-gradient py-2 px-6 rounded-full font-semibold text-sm"
+                        className="magnetic-btn hidden md:inline-block btn-gradient py-2 px-6 rounded-full font-semibold text-sm"
                     >
                         Log In
                     </Link>
                 </div>
 
-                {/* Mobile Menu Button */}
+                {/* Mobile Menu Button - Hidden on desktop (769px+) */}
                 <button
-                    className="mobile-menu-btn lg:hidden flex flex-col gap-1.5 p-2"
+                    className="mobile-menu-btn md:hidden flex flex-col gap-1.5 p-2"
                     onClick={toggleMenu}
                     aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                     aria-expanded={isMenuOpen}
@@ -74,10 +75,10 @@ const NavBar = () => {
                 </button>
             </nav>
 
-            {/* Mobile Menu */}
+            {/* Mobile Menu - Shows on mobile and tablet, hidden on desktop (769px+) */}
             <div
                 id="mobile-nav"
-                className={`mobile-menu lg:hidden fixed inset-0 top-[7vh] bg-white/95 backdrop-blur-lg z-40 transition-all duration-500 ${
+                className={`mobile-menu md:hidden fixed inset-0 top-[56px] sm:top-[60px] bg-white/95 backdrop-blur-lg z-40 transition-all duration-500 ${
                     isMenuOpen
                         ? "opacity-100 pointer-events-auto"
                         : "opacity-0 pointer-events-none"
@@ -86,13 +87,13 @@ const NavBar = () => {
                 aria-modal="true"
                 aria-label="Mobile navigation menu"
             >
-                <ul className="flex flex-col items-center justify-center h-full gap-4 sm:gap-5 md:gap-6 py-6" role="menu">
+                <ul className="flex flex-col items-center justify-center h-full gap-4 sm:gap-5 py-6" role="menu">
                     {navLinks.map(({ label, path }) => (
                         <li key={label} role="none">
                             <Link
                                 to={path}
                                 onClick={closeMenu}
-                                className={`text-base sm:text-lg md:text-xl lg:text-2xl font-semibold transition-colors ${
+                                className={`text-base sm:text-lg font-semibold transition-colors ${
                                     location.pathname === path
                                         ? "text-primary"
                                         : "text-ash-black hover:text-primary"
