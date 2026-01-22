@@ -314,7 +314,6 @@ const Contact = () => {
                                         rel="noopener noreferrer"
                                         className="social-icon w-12 h-12 rounded-full bg-dark-200/50 flex items-center justify-center hover:bg-primary transition-colors"
                                         aria-label="Follow us on LinkedIn"
-                                        aria-label="Follow us on LinkedIn"
                                     >
                                         <svg
                                             className="w-5 h-5 text-white"
