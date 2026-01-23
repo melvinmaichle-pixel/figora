@@ -970,11 +970,6 @@ html, body {
     .journey-image {
       @apply relative overflow-hidden;
     }
-
-    .journey-image::before {
-      content: "";
-      @apply absolute inset-0 bg-primary/10;
-    }
   }
 
   /* Services Page */

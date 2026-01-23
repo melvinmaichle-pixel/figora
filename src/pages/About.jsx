@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CallToAction from "../components/CallToAction.jsx";
@@ -6,9 +6,84 @@ import { teamMembers, journeySteps, teamPhilosophy } from "../constants/index.js
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Team member data - define face regions as percentage zones
+const teamFaceZones = [
+    { id: 1, name: "Razal", role: "Founder & CEO", topMin: 5, topMax: 35, leftMin: 2, leftMax: 22 },
+    // Add more team members with their face zones (percentage based)
+    // { id: 2, name: "Name", role: "Role", topMin: 10, topMax: 40, leftMin: 25, leftMax: 45 },
+];
+
+// Mouse-following popup component (text only, no circle)
+const MouseCirclePopup = ({ member, mousePos, isVisible }) => {
+    const popupRef = useRef(null);
+
+    useEffect(() => {
+        if (!popupRef.current) return;
+
+        if (isVisible) {
+            gsap.to(popupRef.current, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(1.5)" });
+        } else {
+            gsap.to(popupRef.current, { scale: 0, opacity: 0, duration: 0.2 });
+        }
+    }, [isVisible]);
+
+    return (
+        <div
+            ref={popupRef}
+            className="fixed pointer-events-none z-50"
+            style={{
+                left: mousePos.x,
+                top: mousePos.y,
+                transform: "translate(-50%, -50%)",
+                opacity: 0,
+            }}
+        >
+            {/* Name label */}
+            {member && (
+                <div className="text-center">
+                    <div className="bg-black/80 backdrop-blur-md px-5 py-3 rounded-xl shadow-2xl border border-white/20">
+                        <p className="font-bold text-base sm:text-lg lg:text-xl text-white">{member.name}</p>
+                        <p className="text-xs sm:text-sm text-primary">{member.role}</p>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
 const About = () => {
     const heroRef = useRef(null);
     const journeyRef = useRef(null);
+    const teamImageRef = useRef(null);
+    const [activeHotspot, setActiveHotspot] = useState(null);
+    const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+    // Handle mouse move over team image
+    const handleMouseMove = (e) => {
+        if (!teamImageRef.current) return;
+        
+        const rect = teamImageRef.current.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100; // percentage
+        const y = ((e.clientY - rect.top) / rect.height) * 100; // percentage
+        
+        // Update mouse position for the circle
+        setMousePos({ x: e.clientX, y: e.clientY });
+        
+        // Check if mouse is over any face zone
+        let foundMember = null;
+        for (const zone of teamFaceZones) {
+            if (x >= zone.leftMin && x <= zone.leftMax && y >= zone.topMin && y <= zone.topMax) {
+                foundMember = zone;
+                break;
+            }
+        }
+        
+        setActiveHotspot(foundMember);
+    };
+
+    const handleMouseLeave = () => {
+        setActiveHotspot(null);
+    };
 
     useEffect(() => {
         // Refresh ScrollTrigger to recalculate positions after navigation
@@ -142,31 +217,31 @@ const About = () => {
             </section>
 
             {/* Team Section */}
-            <section className="team-section py-12 sm:py-16 lg:py-20">
-                <div className="container mx-auto px-4 sm:px-5">
+            <section className="team-section py-16 sm:py-20 lg:py-28">
+                <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
                     <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-grey mb-10 sm:mb-12 lg:mb-16 text-center">
                         MEET the <span className="text-gradient">Brains, Creatives & Builders</span>
                     </h2>
 
-                    <div className="team-grid grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-8">
-                        {teamMembers.map((member) => (
-                            <div
-                                key={member.id}
-                                className="team-card group relative overflow-hidden rounded-xl sm:rounded-2xl"
-                                
-                            >
-                                <img
-                                    src={member.image}
-                                    alt={member.name}
-                                    className="w-full h-48 sm:h-56 md:h-64 lg:h-80 object-cover transition-transform duration-500 group-hover:scale-110"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-3 sm:p-4 lg:p-6">
-                                    <h4 className="text-white font-bold text-sm sm:text-base lg:text-lg">{member.name}</h4>
-                                    <p className="text-primary text-xs sm:text-sm">{member.role}</p>
-                                </div>
-                            </div>
-                        ))}
+                    <div 
+                        ref={teamImageRef}
+                        className="team-image-wrapper relative w-full overflow-hidden rounded-xl sm:rounded-2xl lg:rounded-3xl shadow-2xl cursor-crosshair"
+                        onMouseMove={handleMouseMove}
+                        onMouseLeave={handleMouseLeave}
+                    >
+                        <img
+                            src="/figorateam.png"
+                            alt="Figora Team"
+                            className="w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[600px] xl:h-[700px] object-cover object-center pointer-events-none"
+                        />
                     </div>
+                    
+                    {/* Mouse-following popup - rendered outside the image container */}
+                    <MouseCirclePopup
+                        member={activeHotspot}
+                        mousePos={mousePos}
+                        isVisible={activeHotspot !== null}
+                    />
                 </div>
             </section>
 
